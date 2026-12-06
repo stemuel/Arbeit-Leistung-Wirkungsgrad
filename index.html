@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Lernkurs Physik 9 – Arbeit, Leistung, Wirkungsgrad</title>
+<style>
+:root{
+  --bg:#f5f2ea; --card:#ffffff; --ink:#1d2733; --muted:#5d6b7a; --line:#e3ddd0;
+  --ok:#1f9d6b; --okbg:#e3f6ee; --bad:#d64545; --badbg:#fde8e8; --warn:#b7791f; --warnbg:#fff4dc;
+  --c:#e4572e; --cbg:#fdebe5;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:19px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;border:0;background:none}
+.app{max-width:1040px;margin:0 auto;padding:18px 20px calc(120px + env(safe-area-inset-bottom))}
+h1{font-size:1.75rem;margin:.2em 0 .1em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:.2em 0 .5em}
+h3{font-size:1.1rem;margin:.8em 0 .3em}
+p{margin:.45em 0}
+sub{font-size:.68em}
+.muted{color:var(--muted)}
+
+/* ---------- Startseite ---------- */
+.hero{display:flex;align-items:center;gap:18px;margin:8px 0 22px}
+.hero .badge{width:64px;height:64px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:30px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.tile{background:var(--card);border-radius:var(--r);padding:18px 18px 16px;text-align:left;
+  border:2px solid transparent;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(30,40,50,.06);
+  display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .12s}
+.tile:active{transform:scale(.98)}
+.tile .top{display:flex;align-items:center;gap:12px}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:none}
+.tile .num{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tile .tt{font-weight:700;font-size:1.12rem;line-height:1.2}
+.tile .ds{color:var(--muted);font-size:.9rem;flex:1}
+.bar{height:10px;border-radius:6px;background:#eee8dc;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:6px}
+.tile .st{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between}
+.homefoot{margin-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.85rem}
+.link{color:var(--muted);text-decoration:underline;padding:10px 4px}
+
+/* ---------- Kapitelkopf ---------- */
+.chead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.home-btn{width:52px;height:52px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:24px;
+  box-shadow:0 1px 0 var(--line);flex:none}
+.chead .ttl{flex:1;min-width:0}
+.chead .ttl small{display:block;color:var(--c);font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+.chead .ttl b{font-size:1.15rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:5px;margin:0 0 16px;flex-wrap:wrap}
+.dots i{height:8px;flex:1;min-width:10px;border-radius:5px;background:#e6e0d3}
+.dots i.cur{background:var(--c)}
+.dots i.ok{background:var(--ok)}
+.dots i.no{background:#e9a23b}
+.dots i.seen{background:#bfb6a5}
+
+/* ---------- Karten ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:22px 24px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(30,40,50,.06);
+  animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kind{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--c);background:var(--cbg);padding:4px 10px;border-radius:20px;margin-bottom:8px}
+.merke{background:var(--cbg);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px;margin:12px 0}
+.merke b.h{display:block;color:var(--c);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.formula{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:1.5rem;font-style:italic;text-align:center;margin:10px 0;white-space:nowrap}
+.formula.fs{font-size:1.2rem}
+.formula .up{font-style:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em;line-height:1.25}
+table.t{border-collapse:collapse;margin:10px 0;font-size:.95rem;width:100%;max-width:620px}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+table.t th{background:#f7f3ea}
+table.t td.hl{background:var(--cbg);font-weight:700}
+.two{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+@media (min-width:1000px){ .two{grid-template-columns:1fr 1fr} }
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0}
+.fig{background:#faf8f3;border-radius:14px;padding:12px;text-align:center;font-size:.9rem}
+.fig .e{font-size:2rem;display:block}
+svg{max-width:100%;height:auto}
+
+/* ---------- Aufgaben ---------- */
+.q{font-size:1.05rem}
+.ask{font-weight:700;margin-top:10px}
+.task-num{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:900px){ .task-num{grid-template-columns:1fr 360px} }
+.numpad{background:#faf8f3;border-radius:16px;padding:14px}
+.entry{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.entry .lbl{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.4rem;white-space:nowrap}
+.display{flex:1;min-height:58px;border-radius:12px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;
+  justify-content:flex-end;padding:0 14px;font-size:1.6rem;font-variant-numeric:tabular-nums;font-weight:600;overflow:hidden}
+.display.empty::after{content:"Zahl eingeben";color:#b4ab9a;font-size:1rem;font-weight:400}
+.display .u{margin-left:8px;color:var(--c)}
+.display.ok{border-color:var(--ok);background:var(--okbg)}
+.display.bad{border-color:var(--bad);background:var(--badbg)}
+.units{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.units .lab{width:100%;font-size:.8rem;color:var(--muted);font-weight:600}
+.ub{min-width:58px;height:48px;padding:0 12px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:1.05rem}
+.ub.on{background:var(--c);border-color:var(--c);color:#fff}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.k{height:62px;border-radius:14px;background:#fff;font-size:1.55rem;font-weight:600;box-shadow:0 2px 0 #e2dccf}
+.k:active{transform:translateY(2px);box-shadow:none;background:#f1ede4}
+.k.fn{background:#ece6da;font-size:1.25rem}
+
+.opts{display:grid;gap:10px;margin-top:14px}
+@media (min-width:760px){ .opts.grid2{grid-template-columns:1fr 1fr} }
+.opt{text-align:left;padding:16px 18px;border-radius:14px;background:#faf8f3;border:2px solid var(--line);min-height:60px;font-size:1.02rem;
+  display:flex;align-items:center;gap:12px}
+.opt .ltr{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:800;flex:none;border:2px solid var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .ltr{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);opacity:.85}
+.opt.bad .ltr{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+
+.gaptext{font-size:1.12rem;line-height:2.5}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:44px;padding:0 12px;margin:0 3px;
+  border-radius:10px;border:2px dashed #c8bfae;background:#fbf9f4;vertical-align:middle;font-weight:600;line-height:1}
+.gap.filled{border-style:solid;border-color:var(--c);background:var(--cbg)}
+.gap.sel{box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.gap.ok{border-color:var(--ok);background:var(--okbg)}
+.gap.bad{border-color:var(--bad);background:var(--badbg)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.chip{height:50px;padding:0 18px;border-radius:25px;background:#fff;border:2px solid var(--line);font-weight:600;box-shadow:0 2px 0 #e2dccf}
+.chip.used{opacity:.3;pointer-events:none}
+
+.cls{display:grid;gap:10px;margin-top:14px}
+.row{background:#faf8f3;border-radius:14px;padding:12px 14px;border:2px solid transparent}
+.row .tx{margin-bottom:8px}
+.row .seg{display:flex;flex-wrap:wrap;gap:8px}
+.row .sb{height:46px;padding:0 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:600;font-size:.95rem}
+.row .sb.on{background:var(--c);color:#fff;border-color:var(--c)}
+.row.ok{border-color:var(--ok);background:var(--okbg)}
+.row.bad{border-color:var(--bad);background:var(--badbg)}
+.row .why{font-size:.9rem;margin-top:8px;color:var(--ink)}
+
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-weight:600;display:none}
+.fb.show{display:block;animation:in .18s}
+.fb.ok{background:var(--okbg);color:#11613f}
+.fb.bad{background:var(--badbg);color:#8c2323}
+.fb.warn{background:var(--warnbg);color:#7a4d06}
+.fb .ex{font-weight:400;margin-top:4px}
+.helpers{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hb{height:46px;padding:0 16px;border-radius:23px;background:var(--warnbg);color:#7a4d06;font-weight:700;font-size:.95rem}
+.hb.sol{background:#e9eef5;color:#2b4a6b}
+.box{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:.98rem;animation:in .18s}
+.box.tip{background:var(--warnbg)}
+.box.sol{background:#eef3f9}
+.box .s{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.box .s b{color:var(--muted);font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------- Leiste unten ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.nav .in{max-width:1040px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.nb{height:60px;padding:0 22px;border-radius:16px;font-weight:700;font-size:1.05rem;background:#efe9dd}
+.nb.main{background:var(--c);color:#fff;flex:1;max-width:320px;margin-left:auto}
+.nb.check{background:var(--ink);color:#fff;flex:1;max-width:320px;margin-left:auto}
+.nb.skip{background:#efe9dd;color:var(--muted)}
+.nb:disabled{opacity:.35}
+.nav .pos{color:var(--muted);font-size:.9rem;white-space:nowrap}
+
+/* ---------- Ende ---------- */
+.end{text-align:center;padding:30px 24px}
+.end .big{font-size:3.4rem;margin:0}
+.stars{font-size:2.4rem;letter-spacing:6px;margin:6px 0}
+.end .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.rec{text-align:left;max-width:560px;margin:16px auto 0;background:#faf8f3;border-radius:14px;padding:12px 18px}
+
+/* ---------- Formelsammlung ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fcard{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--line)}
+.fcard h3{margin:0 0 4px;font-size:1rem}
+.fcard .sm{font-size:.88rem;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+.steps li{counter-increment:s;padding:6px 0 6px 40px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+
+@media (max-width:640px){
+  html,body{font-size:17px}
+  .card{padding:18px}
+  .nb{padding:0 14px}
+  .nav .pos{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="nav" id="nav" hidden><div class="in" id="navin"></div></div>
+
+<script>
+"use strict";
+/* =========================================================
+   Hilfsfunktionen
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const h = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
+const fr = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const de = (x, d=2) => { const r = Math.round(x*Math.pow(10,d))/Math.pow(10,d); return r.toLocaleString('de-DE',{maximumFractionDigits:d}); };
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const W = (i) => `W<sub>${i}</sub>`;
+const sol = (rows) => `<div class="s">${rows.map(r=>`<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div>`;
+
+/* Einheiten: Dimension + Faktor zur Grundeinheit */
+const UNITS = {
+  'J':['E',1],'kJ':['E',1e3],'MJ':['E',1e6],'Nm':['E',1],
+  'N':['F',1],'kN':['F',1e3],
+  'W':['P',1],'kW':['P',1e3],
+  'm':['L',1],'cm':['L',.01],'km':['L',1e3],
+  'kg':['M',1],'g':['M',1e-3],'t':['M',1e3],'Liter':['M',1],
+  's':['T',1],'min':['T',60],'h':['T',3600],
+  '%':['R',.01],'ohne Einheit':['R',1]
+};
+
+/* Speicher (funktioniert, wenn der Browser es erlaubt) */
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem('lk-alw-9')||'{}'); }catch(e){ return {}; } },
+  set(v){ try{ localStorage.setItem('lk-alw-9', JSON.stringify(v)); }catch(e){} }
+};
+let PROG = store.get();
+
+/* =========================================================
+   Grafiken
+   ========================================================= */
+const svgArbeit = `
+<svg viewBox="0 0 420 170" role="img" aria-label="Kiste wird mit Kraft F um den Weg s gezogen">
+  <line x1="10" y1="120" x2="410" y2="120" stroke="#8a7f6c" stroke-width="3"/>
+  <g fill="#8a7f6c" opacity=".35">${Array.from({length:20},(_,i)=>`<rect x="${12+i*20}" y="122" width="10" height="6" transform="skewX(-30)"/>`).join('')}</g>
+  <rect x="40" y="70" width="70" height="50" rx="6" fill="#f3d9b1" stroke="#b07a3a" stroke-width="3"/>
+  <rect x="250" y="70" width="70" height="50" rx="6" fill="none" stroke="#b07a3a" stroke-width="3" stroke-dasharray="6 5"/>
+  <line x1="110" y1="95" x2="200" y2="95" stroke="#e4572e" stroke-width="5"/>
+  <polygon points="200,85 222,95 200,105" fill="#e4572e"/>
+  <text x="150" y="80" font-size="22" font-style="italic" font-family="Georgia,serif" fill="#e4572e">F</text>
+  <line x1="75" y1="150" x2="280" y2="150" stroke="#1d2733" stroke-width="2.5"/>
+  <polygon points="280,143 295,150 280,157" fill="#1d2733"/>
+  <line x1="75" y1="140" x2="75" y2="160" stroke="#1d2733" stroke-width="2.5"/>
+  <text x="178" y="145" font-size="22" font-style="italic" font-family="Georgia,serif" fill="#1d2733">s</text>
+</svg>`;
+
+const svgFluss = `
+<svg viewBox="0 0 520 220" role="img" aria-label="Energieflussdiagramm der schiefen Ebene">
+  <path d="M10 40 H150 L175 100 L150 160 H10 Z" fill="#cfe9d9"/>
+  <text x="80" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2733">W<tspan font-size="11" dy="4">zu</tspan></text>
+  <text x="80" y="115" text-anchor="middle" font-size="15" fill="#1d2733">1,4 J = 100 %</text>
+  <rect x="180" y="40" width="120" height="120" rx="14" fill="#fff" stroke="#7b5ea7" stroke-width="3"/>
+  <line x1="196" y1="130" x2="284" y2="78" stroke="#7b5ea7" stroke-width="5"/>
+  <rect x="226" y="84" width="22" height="16" transform="rotate(-30 237 92)" fill="#7b5ea7"/>
+  <text x="240" y="150" text-anchor="middle" font-size="13" fill="#5d6b7a">schiefe Ebene</text>
+  <path d="M305 40 H470 L500 80 L470 120 H305 Z" fill="#e7def3"/>
+  <text x="395" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2733">W<tspan font-size="11" dy="4">nutz</tspan><tspan dy="-4"> (Hubarbeit)</tspan></text>
+  <text x="395" y="96" text-anchor="middle" font-size="15" fill="#1d2733">1,2 J ≈ 86 %</text>
+  <path d="M305 130 H330 Q350 130 350 150 V195 L338 195 L360 215 L382 195 L370 195 V150 Q370 130 390 130 H305" fill="none"/>
+  <path d="M305 128 H350 Q372 128 372 150 V180 H384 L362 210 L340 180 H352 V156 Q352 148 344 148 H305 Z" fill="#fbd9cf"/>
+  <text x="395" y="178" font-size="14" font-weight="700" fill="#b4401d">Reibungsarbeit</text>
+  <text x="395" y="198" font-size="14" fill="#b4401d">0,2 J ≈ 14 %</text>
+</svg>`;
+
+function svgDreieck(top, l, r, col='#e4572e'){
+  return `<svg viewBox="0 0 180 150" width="170" role="img" aria-label="Formeldreieck">
+    <polygon points="90,8 172,142 8,142" fill="#fff" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="40" y1="88" x2="140" y2="88" stroke="${col}" stroke-width="3"/>
+    <line x1="90" y1="88" x2="90" y2="142" stroke="${col}" stroke-width="3"/>
+    <text x="90" y="72" text-anchor="middle" font-size="28" font-style="italic" font-family="Georgia,serif" fill="#1d2733">${top}</text>
+    <text x="60" y="128" text-anchor="middle" font-size="24" font-style="italic" font-family="Georgia,serif" fill="#1d2733">${l}</text>
+    <text x="120" y="128" text-anchor="middle" font-size="24" font-style="italic" font-family="Georgia,serif" fill="#1d2733">${r}</text>
+  </svg>`;
+}
+
+/* =========================================================
+   KURSINHALT
+   ========================================================= */
+const COURSE = [
+/* ---------------- 2.1 Mechanische Arbeit ---------------- */
+{ id:'arbeit', nr:'2.1', title:'Mechanische Arbeit', icon:'💪', color:'#e4572e', bg:'#fdebe5',
+  desc:'Definition, Formel W = F · s, Einheit Joule, Goldene Regel der Mechanik',
+  steps:[
+  { type:'info', title:'Wann wird Arbeit verrichtet?', html:`
+    <div class="two"><div>
+      <p><b>Arbeit</b> wird verrichtet, wenn auf einen Körper eine <b>Kraft</b> längs eines <b>Weges</b> in Wegrichtung wirkt.</p>
+      <div class="merke"><b class="h">Merke</b>
+        <div class="formula">W = F · s</div>
+        <p style="text-align:center">Einheit: [W] = 1 J (Joule) &nbsp;·&nbsp; 1 Nm = 1 J</p>
+      </div>
+      <p class="muted">Beachte: Die Formel gilt nur, wenn eine <b>konstante</b> Kraft <b>parallel</b> zum Weg wirkt.</p>
+    </div><div>${svgArbeit}</div></div>` },
+  { type:'gap', title:'Lückentext: Definition der Arbeit',
+    text:'Das Produkt aus der {Kraft}, die auf den Körper wirkt, und dem {Weg}, um den der Körper bewegt wird, nennt man {Arbeit}. Ihre Einheit ist das {Joule}.',
+    extra:['Leistung','Watt','Zeit','Newton'] },
+  { type:'info', title:'Versuch: Wagen auf der schiefen Ebene', html:`
+    <p>Ein Wagen wird über verschieden lange schiefe Ebenen immer gleich hoch (20 cm) gezogen:</p>
+    <table class="t"><tr><th>s in m</th><td>0,20</td><td>0,30</td><td>0,40</td><td>0,60</td><td>0,75</td></tr>
+    <tr><th>F in N</th><td>0,98</td><td>0,65</td><td>0,50</td><td>0,34</td><td>0,27</td></tr>
+    <tr><th>F · s in Nm</th><td class="hl">0,20</td><td class="hl">0,20</td><td class="hl">0,20</td><td class="hl">0,20</td><td class="hl">0,20</td></tr></table>
+    <p>Je länger der Weg s, desto kleiner die Kraft F. Das Produkt F · s bleibt gleich → F und s sind <b>indirekt proportional</b>.</p>
+    <div class="merke"><b class="h">Goldene Regel der Mechanik</b>
+      Was man an <b>Kraft</b> spart, muss man an <b>Weg</b> zusätzlich zurücklegen.<br><span class="muted">Beispiele: schiefe Ebene, Flaschenzug</span></div>` },
+  { type:'mc', q:'Ein Wagen wird statt über eine kurze über eine <b>doppelt so lange</b> schiefe Ebene auf dieselbe Höhe gezogen. Was stimmt?',
+    opts:['Die Kraft halbiert sich, die Arbeit bleibt gleich.','Die Kraft halbiert sich, die Arbeit halbiert sich auch.','Die Kraft bleibt gleich, die Arbeit verdoppelt sich.','Kraft und Arbeit verdoppeln sich.'],
+    a:0, why:'Goldene Regel: doppelter Weg → halbe Kraft. Das Produkt W = F · s bleibt gleich.' },
+  { type:'cls', q:'Wird an der Schultasche <b>Arbeit im physikalischen Sinn</b> verrichtet?', cats:['Ja','Nein'], items:[
+    {t:'Du hebst deine Schultasche vom Boden auf.', a:0, why:'Hubarbeit: Die Kraft wirkt entlang des Weges nach oben.'},
+    {t:'Du trägst die Tasche mit gleichbleibender Geschwindigkeit eine waagerechte Straße entlang (ohne Reibung betrachtet).', a:1, why:'Die Haltekraft wirkt nach oben, der Weg geht waagerecht – Kraft und Weg sind nicht parallel.'},
+    {t:'Du wartest mit der Tasche in der Hand 5 Minuten auf den Bus.', a:1, why:'Es wird kein Weg zurückgelegt.'},
+    {t:'Du steigst mit der Tasche in einen Bus, dessen Boden 1 m über der Straße liegt.', a:0, why:'Hubarbeit: Die Tasche wird angehoben.'}
+  ]},
+  { type:'mc', q:'Die Formel <span class="formula fs">W = F · s</span> soll nach dem <b>Weg s</b> umgestellt werden. Welche Formel ist richtig?',
+    opts:[`s = W · F`,`s = W : F`,`s = F : W`,`s = W − F`], a:1, why:'W = F · s &nbsp;| : F &nbsp;→&nbsp; s = W : F' },
+  { type:'num', q:'Eine Kiste wird mit einer konstanten Kraft von <b>200 N</b> über eine Strecke von <b>4,50 m</b> gezogen. Die Kraft wirkt parallel zum Weg.',
+    ask:'Berechne die verrichtete Arbeit.', lbl:'W =', units:['J','N','W','m'], ans:900, dim:'E',
+    tip:'Formel: W = F · s. Einfach Kraft mal Weg rechnen.',
+    sol:sol([['Geg.:','F = 200 N; s = 4,50 m'],['Ges.:','W'],['Formel:','W = F · s'],['Rechnung:','W = 200 N · 4,50 m = <b>900 J</b>']]) },
+  { type:'num', q:'Mit einer Kraft von <b>0,40 N</b> wird eine Arbeit von <b>12 Nm</b> verrichtet.',
+    ask:'Wie lang ist der Weg?', lbl:'s =', units:['m','cm','J','N'], ans:30, dim:'L',
+    tip:'Stelle W = F · s nach s um: s = W : F.',
+    sol:sol([['Geg.:','F = 0,40 N; W = 12 Nm = 12 J'],['Ges.:','s'],['Formel:','s = W : F'],['Rechnung:','s = 12 J : 0,40 N = <b>30 m</b>']]) },
+  { type:'num', q:'Auf einer Strecke von <b>4,2 m</b> wird eine Arbeit von <b>84 kJ</b> verrichtet.',
+    ask:'Berechne die Kraft.', lbl:'F =', units:['N','kN','J','W'], ans:20000, dim:'F',
+    tip:'F = W : s. Achtung: 84 kJ = 84 000 J.',
+    sol:sol([['Geg.:','s = 4,2 m; W = 84 kJ = 84 · 10³ J'],['Ges.:','F'],['Formel:','F = W : s'],['Rechnung:','F = 84 000 J : 4,2 m = 20 000 N = <b>20 kN</b>']]) },
+  { type:'num', q:'Ein Spielzeugauto wird mit einer Kraft von <b>13,6 N</b> um <b>10 cm</b> geschoben.',
+    ask:'Berechne die Arbeit.', lbl:'W =', units:['J','kJ','N','m'], ans:1.36, dim:'E',
+    tip:'Rechne zuerst die Strecke in Meter um: 10 cm = 0,10 m.',
+    sol:sol([['Geg.:','F = 13,6 N; s = 10 cm = 0,10 m'],['Ges.:','W'],['Formel:','W = F · s'],['Rechnung:','W = 13,6 N · 0,10 m = <b>1,36 J ≈ 1,4 J</b>']]) },
+]},
+
+/* ---------------- 2.2 Arten von Arbeit ---------------- */
+{ id:'arten', nr:'2.2', title:'Arten von Arbeit', icon:'🏋️', color:'#2a9d8f', bg:'#e1f3f1',
+  desc:'Hubarbeit, Reibungsarbeit, Verformungsarbeit, Beschleunigungsarbeit',
+  steps:[
+  { type:'info', title:'Vier Formen mechanischer Arbeit', html:`
+    <div class="figs">
+      <div class="fig"><span class="e">🏋️</span><b>Hubarbeit</b><br>Ein Körper wird angehoben.<br><span class="muted">z. B. Aufzug, Gewichtheben</span></div>
+      <div class="fig"><span class="e">📦</span><b>Reibungsarbeit</b><br>Ein Körper wird gegen die Reibungskraft bewegt.<br><span class="muted">z. B. Kiste schieben, Tretboot fahren</span></div>
+      <div class="fig"><span class="e">🏹</span><b>Verformungsarbeit</b><br>(Spannarbeit) Ein Körper wird verformt.<br><span class="muted">z. B. Bogen spannen, Hufeisen schmieden</span></div>
+      <div class="fig"><span class="e">🚗</span><b>Beschleunigungsarbeit</b><br>Ein Körper wird schneller.<br><span class="muted">z. B. Start an der Ampel</span></div>
+    </div>
+    <div class="merke"><b class="h">Hubarbeit</b>
+      <div class="formula">W<sub>Hub</sub> = F<sub>G</sub> · h = m · g · h</div>
+      <p style="text-align:center">Gewichtskraft: F<sub>G</sub> = m · g &nbsp;&nbsp; mit &nbsp; g = 9,81 N/kg</p></div>
+    <p class="muted">Reibungsarbeit: W<sub>R</sub> = F<sub>Z</sub> · s (Zugkraft gegen die Reibungskraft)</p>` },
+  { type:'cls', q:'Welche Form von Arbeit wird verrichtet? Wähle für jede Situation.', cats:['Hub','Reibung','Verformung','Beschleunigung','keine'], items:[
+    {t:'Maria hebt ihre Büchertasche mit konstanter Geschwindigkeit nach oben.', a:0, why:'Der Körper wird hochgehoben.'},
+    {t:'Eine Kugel rollt reibungsfrei mit konstanter Geschwindigkeit über einen waagrechten Tisch.', a:4, why:'Die Geschwindigkeit ändert sich nicht und es wirkt keine Reibungskraft.'},
+    {t:'Eine Kugel rollt reibungsfrei immer schneller über einen waagrechten Tisch.', a:3, why:'Die Kugel ändert ihre Geschwindigkeit.'},
+    {t:'Eine Schraubenfeder wird gespannt.', a:2, why:'Die Feder wird (elastisch) verformt.'},
+    {t:'Eine Schraubenfeder wird gespannt gehalten.', a:4, why:'Die Feder bleibt im gleichen Zustand – kein Weg.'},
+    {t:'Ein Schmied bearbeitet ein Hufeisen mit dem Hammer.', a:2, why:'Das Hufeisen wird (plastisch) verformt.'},
+    {t:'Hans schiebt eine schwere Kiste über den Boden.', a:1, why:'Die Kiste wird gegen die Reibungskraft bewegt.'}
+  ]},
+  { type:'info', title:'Beispiel: Hubarbeit berechnen', html:`
+    <p>Ein Sportler hebt eine Hantel der Masse <b>120 kg</b> um <b>0,60 m</b> nach oben.</p>
+    <div class="box sol">${sol([['Geg.:','m = 120 kg; h = 0,60 m; g = 9,81 N/kg'],['Ges.:','W<sub>Hub</sub>'],
+      ['1. Schritt:','F<sub>G</sub> = m · g = 120 kg · 9,81 N/kg ≈ 1177 N'],['2. Schritt:','W<sub>Hub</sub> = F<sub>G</sub> · h = 1177 N · 0,60 m ≈ <b>706 J ≈ 7,1 · 10² J</b>'],
+      ['oder direkt:','W<sub>Hub</sub> = m · g · h']])}</div>` },
+  { type:'num', q:'Hans schiebt eine Kiste mit einer Zugkraft von <b>40 N</b> gegen die Reibungskraft <b>4,0 m</b> weit.',
+    ask:'Berechne die Reibungsarbeit.', lbl:'W<sub>R</sub> =', units:['J','N','W','m'], ans:160, dim:'E',
+    tip:'W<sub>R</sub> = F<sub>Z</sub> · s',
+    sol:sol([['Formel:','W<sub>R</sub> = F<sub>Z</sub> · s'],['Rechnung:','W<sub>R</sub> = 40 N · 4,0 m = <b>160 J</b>']]) },
+  { type:'num', q:'Ein Gepäckbote hebt einen Sack der Masse <b>85 kg</b> vom Boden auf eine Rampe.',
+    ask:'Berechne zuerst die Gewichtskraft des Sacks.', lbl:'F<sub>G</sub> =', units:['N','kN','kg','J'], ans:833.85, dim:'F',
+    tip:'F<sub>G</sub> = m · g mit g = 9,81 N/kg',
+    sol:sol([['Formel:','F<sub>G</sub> = m · g'],['Rechnung:','F<sub>G</sub> = 85 kg · 9,81 N/kg = 833,85 N ≈ <b>0,83 kN</b>']]) },
+  { type:'num', q:'Der Sack (F<sub>G</sub> ≈ 834 N) wird auf die Rampe der Höhe <b>80 cm</b> gehoben.',
+    ask:'Berechne die verrichtete Hubarbeit.', lbl:'W<sub>Hub</sub> =', units:['J','kJ','N','W'], ans:667.08, dim:'E',
+    tip:'W<sub>Hub</sub> = F<sub>G</sub> · h. Achtung: 80 cm = 0,80 m.',
+    sol:sol([['Formel:','W<sub>Hub</sub> = F<sub>G</sub> · h'],['Rechnung:','W<sub>Hub</sub> = 833,85 N · 0,80 m ≈ 667 J ≈ <b>0,67 kJ</b>']]) },
+  { type:'num', q:'Ein Lastenkran verrichtet eine Hubarbeit von <b>34 kJ</b>, um einen Pkw auf eine Bühne der Höhe <b>2,0 m</b> zu heben.',
+    ask:'Berechne die Gewichtskraft des Pkw.', lbl:'F<sub>G</sub> =', units:['N','kN','kg','J'], ans:17000, dim:'F',
+    tip:'Stelle um: F<sub>G</sub> = W<sub>Hub</sub> : h. 34 kJ = 34 000 J.',
+    sol:sol([['Formel:','W<sub>Hub</sub> = F<sub>G</sub> · h &nbsp;⇔&nbsp; F<sub>G</sub> = W<sub>Hub</sub> : h'],['Rechnung:','F<sub>G</sub> = 34 000 J : 2,0 m = 17 000 N = <b>17 kN</b>']]) },
+  { type:'num', q:'Elektromonteur Horst klettert einen Mast hinauf. Dabei verrichtet er an seiner Ausrüstung (F<sub>G</sub> = <b>130 N</b>) eine Hubarbeit von <b>1,6 kJ</b>.',
+    ask:'Wie hoch ist der Monteur gestiegen?', lbl:'h =', units:['m','km','cm','N'], ans:12.31, dim:'L',
+    tip:'h = W<sub>Hub</sub> : F<sub>G</sub>. 1,6 kJ = 1600 J.',
+    sol:sol([['Formel:','h = W<sub>Hub</sub> : F<sub>G</sub>'],['Rechnung:','h = 1600 J : 130 N ≈ 12,3 m ≈ <b>12 m</b>']]) },
+  { type:'num', q:'Ein Fahrstuhl mit einer Tragfähigkeit von <b>1600 kg</b> fährt <b>220 m</b> nach oben.',
+    ask:'Berechne die Hubarbeit an den Passagieren (voll beladen).', lbl:'W<sub>Hub</sub> =', units:['J','kJ','MJ','W'], ans:3453120, dim:'E',
+    tip:'W<sub>Hub</sub> = m · g · h. Das Ergebnis ist groß – du kannst auch MJ wählen (1 MJ = 1 000 000 J).',
+    sol:sol([['Formel:','W<sub>Hub</sub> = m · g · h'],['Rechnung:','W<sub>Hub</sub> = 1600 kg · 9,81 N/kg · 220 m = 3 453 120 J ≈ <b>3,45 MJ</b>']]) },
+  { type:'mc', q:'Warum ist die Arbeit, die der Elektromotor des Fahrstuhls tatsächlich verrichtet, <b>größer</b> als die berechnete Hubarbeit an den Passagieren?',
+    opts:['Der Motor muss zusätzlich Reibungsarbeit und Hubarbeit an der Kabine verrichten.','Weil g im Hochhaus größer als 9,81 N/kg ist.','Weil der Fahrstuhl mit 6,0 m/s fährt und Geschwindigkeit Arbeit kostet, die man nicht berechnen kann.','Sie ist gar nicht größer.'],
+    a:0, why:'Neben der Nutzarbeit an den Passagieren fallen Reibungsarbeit und Hubarbeit an der Kabine an.' },
+]},
+
+/* ---------------- 2.3 Wirkungsgrad ---------------- */
+{ id:'eta', nr:'2.3', title:'Wirkungsgrad', icon:'⚙️', color:'#7b5ea7', bg:'#efe9f7',
+  desc:'Nutzarbeit, zugeführte Arbeit, η = W_nutz : W_zu',
+  steps:[
+  { type:'info', title:'Versuch: Arbeit mit und ohne Maschine', html:`
+    <p>Ein Körper wird um 0,20 m angehoben – einmal ohne Maschine, einmal mit Flaschenzug, einmal mit schiefer Ebene:</p>
+    <table class="t"><tr><th></th><th>ohne Maschine</th><th>Flaschenzug</th><th>schiefe Ebene</th></tr>
+    <tr><th>F in N</th><td>6,2</td><td>1,4</td><td>2,3</td></tr>
+    <tr><th>s in m</th><td>0,20</td><td>1,2</td><td>0,60</td></tr>
+    <tr><th>W = F · s</th><td class="hl">1,2 J</td><td class="hl">1,7 J</td><td class="hl">1,4 J</td></tr></table>
+    <p>Mit einer Maschine ist die verrichtete Arbeit <b>größer</b> als ohne Maschine!</p>` },
+  { type:'gap', title:'Lückentext: Nutzarbeit und zugeführte Arbeit',
+    text:'Wird an einem Körper Arbeit verrichtet, ist diese am {kleinsten}, wenn dazu {keine Maschine} verwendet wird. Die ohne Maschine verrichtete Arbeit nennen wir {Nutzarbeit}. Wenn eine Maschine eingesetzt wird, muss immer auch Arbeit {an der Maschine selbst} verrichtet werden – sehr häufig ist zusätzlich {Reibungsarbeit} zu verrichten. Die gleichzeitig am Körper und an der Maschine verrichtete Arbeit nennen wir {zugeführte Arbeit}.',
+    extra:['größten','Leistung'] },
+  { type:'info', title:'Der Wirkungsgrad η („eta“)', html:`
+    <div class="two"><div>
+      <div class="merke"><b class="h">Merke</b>
+        <div class="formula">η = ${fr('W<sub>nutz</sub>','W<sub>zu</sub>')}</div>
+        <p style="text-align:center">ohne Einheit – oft in % angegeben (· 100 %)</p></div>
+      <p>Weil immer ein Teil der Arbeit „verloren geht“ (Reibung, Arbeit an der Maschine), gilt: <b>η &lt; 1</b> bzw. <b>η &lt; 100 %</b>.</p>
+      <p class="muted">Beim Flaschenzug: η = 1,2 J : 1,7 J ≈ 0,70 = 70 %</p>
+    </div><div>${svgFluss}<p class="muted" style="text-align:center;font-size:.85rem">Energieflussdiagramm der schiefen Ebene</p></div></div>` },
+  { type:'mc', q:'Welche Angabe für einen Wirkungsgrad ist <b>unmöglich</b>?', opts:['η = 0,35','η = 92 %','η = 1,15','η = 0,05'], a:2,
+    why:'η = 1,15 wären 115 %. Die Nutzarbeit kann nie größer sein als die zugeführte Arbeit.' },
+  { type:'mc', q:'Ein Körper wird mit einer schiefen Ebene angehoben. Was ist hier die <b>Nutzarbeit</b>?',
+    opts:['Die Hubarbeit am Körper (m · g · h)','Die Zugkraft mal die Länge der Rampe','Die Reibungsarbeit','Die Summe aus Hubarbeit und Reibungsarbeit'], a:0,
+    why:'Nutzarbeit = Arbeit, die ohne Maschine nötig wäre, also W<sub>Hub</sub>. Zugkraft · Rampenlänge ist die zugeführte Arbeit.' },
+  { type:'num', q:'Ein Körper (m = <b>100 g</b>) wird mit einem Seil über eine Stange <b>10 cm</b> hochgehoben. Dazu ist eine Zugkraft von <b>3,5 N</b> nötig.',
+    ask:'Berechne den Wirkungsgrad der „Maschine Stange“.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.2803, dim:'R', tol:.04,
+    tip:'1. W<sub>nutz</sub> = m · g · h (100 g = 0,100 kg; 10 cm = 0,10 m)<br>2. W<sub>zu</sub> = F<sub>Z</sub> · s<br>3. η = W<sub>nutz</sub> : W<sub>zu</sub>',
+    sol:sol([['W<sub>nutz</sub>:','0,100 kg · 9,81 N/kg · 0,10 m = 0,098 J'],['W<sub>zu</sub>:','3,5 N · 0,10 m = 0,35 J'],['η:','0,098 J : 0,35 J = 0,28 = <b>28 %</b>']]) },
+  { type:'num', q:'Derselbe Körper (W<sub>nutz</sub> = 0,098 J) wird nun mit einer <b>festen Rolle</b> 10 cm gehoben. Die Zugkraft beträgt nur noch <b>1,1 N</b>.',
+    ask:'Berechne den Wirkungsgrad der festen Rolle.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.8918, dim:'R',
+    tip:'W<sub>zu</sub> = 1,1 N · 0,10 m. Dann η = W<sub>nutz</sub> : W<sub>zu</sub>.',
+    sol:sol([['W<sub>zu</sub>:','1,1 N · 0,10 m = 0,11 J'],['η:','0,098 J : 0,11 J ≈ 0,89 = <b>89 %</b>']]) },
+  { type:'num', q:'Das Zugseil eines Flaschenzugs wird mit <b>120 N</b> um <b>8,00 m</b> gezogen. Dadurch wird eine Last (F<sub>G</sub> = <b>400 N</b>) um <b>2,00 m</b> angehoben.',
+    ask:'Berechne den Wirkungsgrad des Flaschenzugs.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.8333, dim:'R',
+    tip:'W<sub>nutz</sub> = F<sub>G</sub> · h und W<sub>zu</sub> = F<sub>Z</sub> · s',
+    sol:sol([['W<sub>nutz</sub>:','400 N · 2,00 m = 800 J'],['W<sub>zu</sub>:','120 N · 8,00 m = 960 J'],['η:','800 J : 960 J ≈ 0,833 = <b>83,3 %</b>']]) },
+  { type:'num', q:'Ein Steinquader (<b>450 kg</b>) wird mit einer Seilwinde über eine <b>8,0 m</b> lange Rampe gezogen und dabei um <b>3,0 m</b> angehoben. Die Zugkraft beträgt <b>1,9 kN</b>.',
+    ask:'Berechne den Wirkungsgrad der Rampe.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.8713, dim:'R',
+    tip:'W<sub>nutz</sub> = m · g · h &nbsp;·&nbsp; W<sub>zu</sub> = F<sub>Zug</sub> · s (1,9 kN = 1900 N)',
+    sol:sol([['W<sub>nutz</sub>:','450 kg · 9,81 N/kg · 3,0 m ≈ 13 kJ'],['W<sub>zu</sub>:','1900 N · 8,0 m = 15,2 kJ'],['η:','13,2 kJ : 15,2 kJ ≈ 0,87 = <b>87 %</b>']]) },
+  { type:'num', q:'Ein E-Bike (<b>23,5 kg</b>) wird über eine <b>15,2 m</b> lange Rampe auf eine <b>3,00 m</b> höhere Straße geschoben. Der Wirkungsgrad der Rampe beträgt <b>91 %</b>.',
+    ask:'Berechne die zugeführte Arbeit am E-Bike.', lbl:'W<sub>zu</sub> =', units:['J','kJ','N','%'], ans:760, dim:'E',
+    tip:'1. W<sub>nutz</sub> = m · g · h<br>2. η = W<sub>nutz</sub> : W<sub>zu</sub> &nbsp;⇔&nbsp; W<sub>zu</sub> = W<sub>nutz</sub> : η (η = 0,91)',
+    sol:sol([['W<sub>nutz</sub>:','23,5 kg · 9,81 N/kg · 3,00 m ≈ 692 J'],['Umstellen:','W<sub>zu</sub> = W<sub>nutz</sub> : η'],['W<sub>zu</sub>:','692 J : 0,91 ≈ 760 J = <b>0,76 kJ</b>']]) },
+  { type:'num', q:'Ein Kran hebt einen Eisenträger (<b>1250 kg</b>) um <b>0,70 m</b> an. Er nutzt einen Flaschenzug mit <b>6 tragenden Seilstücken</b>.',
+    ask:'Wie lang ist das Seilstück, das der Motor einziehen muss?', lbl:'s =', units:['m','cm','N','J'], ans:4.2, dim:'L',
+    tip:'Bei n tragenden Seilstücken gilt: s = n · Δh',
+    sol:sol([['Formel:','s = n · Δh'],['Rechnung:','s = 6 · 0,70 m = <b>4,2 m</b>']]) },
+  { type:'num', q:'Der Kranmotor zieht das Seil (s = 4,2 m) mit einer Kraft von <b>3,0 kN</b>. Am Träger (1250 kg, Δh = 0,70 m) wird die Nutzarbeit verrichtet.',
+    ask:'Berechne den Wirkungsgrad des Flaschenzugs.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.6813, dim:'R', tol:.04,
+    tip:'W<sub>nutz</sub> = m · g · Δh &nbsp;·&nbsp; W<sub>zu</sub> = F · s',
+    sol:sol([['W<sub>nutz</sub>:','1250 kg · 9,81 N/kg · 0,70 m ≈ 8,6 kJ'],['W<sub>zu</sub>:','3000 N · 4,2 m = 12,6 kJ ≈ 13 kJ'],['η:','8,6 kJ : 12,6 kJ ≈ 0,68 ≈ <b>68 %</b> (mit gerundeten 13 kJ: 66 %)']]) },
+]},
+
+/* ---------------- 2.4 Leistung ---------------- */
+{ id:'leistung', nr:'2.4', title:'Leistung', icon:'⚡', color:'#d98a00', bg:'#fdf1dc',
+  desc:'P = W : t, Einheit Watt, Zeiten in Sekunden umrechnen',
+  steps:[
+  { type:'info', title:'Wer leistet mehr?', html:`
+    <p>Arbeiter heben Steinplatten (je F<sub>G</sub> = 10 N) auf die 1 m hohe Ladefläche eines Lasters:</p>
+    <table class="t"><tr><th>Arbeiter</th><th>Platten</th><th>Zeit</th><th>W<sub>Hub</sub></th></tr>
+    <tr><td>A</td><td>100</td><td>8 min</td><td>1 kJ</td></tr>
+    <tr><td>B</td><td>100</td><td>16 min</td><td>1 kJ</td></tr>
+    <tr><td>C</td><td>50</td><td>8 min</td><td>0,5 kJ</td></tr></table>
+    <p>Um zu vergleichen, wer mehr leistet, muss man auch die <b>Zeit</b> berücksichtigen.</p>` },
+  { type:'cls', q:'Vergleiche die Arbeiter aus der Tabelle (A: 1 kJ in 8 min · B: 1 kJ in 16 min · C: 0,5 kJ in 8 min).', cats:['doppelt so viel','gleich viel','halb so viel'], items:[
+    {t:'A leistet … wie B.', a:0, why:'Gleiche Arbeit, aber A braucht nur die halbe Zeit.'},
+    {t:'A leistet … wie C.', a:0, why:'Gleiche Zeit, aber A verrichtet die doppelte Arbeit.'},
+    {t:'B leistet … wie C.', a:1, why:'B: doppelte Arbeit in doppelter Zeit → gleiche Leistung.'}
+  ]},
+  { type:'info', title:'Die Leistung P', html:`
+    <div class="two"><div>
+      <div class="merke"><b class="h">Merke</b>
+        <div class="formula">P = ${fr('W','t')}</div>
+        <p style="text-align:center">Leistung = Arbeit : Zeit</p>
+        <p style="text-align:center">Einheit: [P] = 1 J/s = 1 W (Watt)</p></div>
+    </div><div>
+      <table class="t"><tr><th>1 kW</th><td>1 000 W = 10³ W</td></tr><tr><th>1 MW</th><td>1 000 000 W = 10⁶ W</td></tr>
+      <tr><th>1 GW</th><td>10⁹ W</td></tr><tr><th>1 TW</th><td>10¹² W</td></tr></table>
+      <p><b>⚠️ Tipp:</b> Rechne Zeiten <b>immer zuerst in Sekunden</b> um! 1 min = 60 s, 1 h = 3600 s</p>
+    </div></div>` },
+  { type:'gap', title:'Lückentext: Leistung',
+    text:'Je größer die {Arbeit} ist und je kürzer die {Zeit} ist, desto größer ist die {Leistung}. Ihre Einheit ist das {Watt}.',
+    extra:['Kraft','Joule','Weg'] },
+  { type:'num', q:'Umrechnen üben: <b>1,5 min</b>', ask:'Wie viele Sekunden sind das?', lbl:'t =', units:['s'], ans:90, dim:'T', tol:.001,
+    tip:'1 min = 60 s → 1,5 · 60 s', sol:sol([['Rechnung:','1,5 · 60 s = <b>90 s</b>']]) },
+  { type:'num', q:'Umrechnen üben: <b>6 min 26 s</b>', ask:'Wie viele Sekunden sind das?', lbl:'t =', units:['s'], ans:386, dim:'T', tol:.001,
+    tip:'6 · 60 s + 26 s', sol:sol([['Rechnung:','6 · 60 s + 26 s = 360 s + 26 s = <b>386 s</b>']]) },
+  { type:'num', q:'Umrechnen üben: <b>2,00 h</b>', ask:'Wie viele Sekunden sind das?', lbl:'t =', units:['s'], ans:7200, dim:'T', tol:.001,
+    tip:'1 h = 60 min = 3600 s', sol:sol([['Rechnung:','2 · 3600 s = <b>7200 s</b>']]) },
+  { type:'num', q:'Valentin trägt Steine ins Obergeschoss. Er verrichtet dabei eine Arbeit von <b>800 J</b> in <b>60 s</b>.',
+    ask:'Berechne seine Leistung.', lbl:'P =', units:['W','kW','J','N'], ans:13.33, dim:'P',
+    tip:'P = W : t', sol:sol([['Formel:','P = W : t'],['Rechnung:','P = 800 J : 60 s ≈ <b>13,3 W</b>']]) },
+  { type:'mc', q:'Herbert trägt <b>dieselben Steine</b> wie Valentin (800 J) in <b>1,5 Minuten</b> nach oben. Leistet er mehr als Valentin?',
+    opts:['Ja, er leistet mehr, weil er länger arbeitet.','Nein, er leistet weniger: gleiche Arbeit, aber mehr Zeit.','Beide leisten gleich viel, weil die Arbeit gleich ist.'], a:1,
+    why:'P = 800 J : 90 s ≈ 8,9 W. Gleiche Arbeit in längerer Zeit → kleinere Leistung.' },
+  { type:'mc', q:'Günther trägt <b>doppelt so viele Steine</b> wie Valentin in <b>2 Minuten</b> nach oben. Leistet er mehr?',
+    opts:['Ja, doppelt so viel.','Nein, er leistet genauso viel wie Valentin.','Nein, er leistet halb so viel.'], a:1,
+    why:'Doppelte Arbeit in doppelter Zeit: P = 1600 J : 120 s ≈ 13,3 W – der Quotient bleibt gleich.' },
+  { type:'num', q:'Ein Wanderer mit Rucksack (F<sub>G</sub> = <b>880 N</b>) überwindet einen Höhenunterschied von <b>1000 m</b> in <b>200 Minuten</b>.',
+    ask:'Berechne die Leistung des Wanderers.', lbl:'P =', units:['W','kW','J','N'], ans:73.33, dim:'P',
+    tip:'1. W<sub>Hub</sub> = F<sub>G</sub> · h<br>2. Zeit in s: 200 min = 12 000 s<br>3. P = W : t',
+    sol:sol([['W<sub>Hub</sub>:','880 N · 1000 m = 880 000 J'],['t:','200 min = 12 000 s'],['P:','880 000 J : 12 000 s ≈ <b>73 W</b>']]) },
+  { type:'num', q:'Herr B (<b>80 kg</b>) fährt mit dem Rad von Stötten (<b>733 m</b> Höhe) auf den Auerberg (<b>1055 m</b>). Er braucht dafür <b>40 min</b>.',
+    ask:'Berechne seine durchschnittliche Leistung.', lbl:'P =', units:['W','kW','J','N'], ans:105.3, dim:'P',
+    tip:'Höhenunterschied: h = 1055 m − 733 m = 322 m. Zeit: 40 min = 2400 s.',
+    sol:sol([['h:','1055 m − 733 m = 322 m'],['W<sub>Hub</sub>:','80 kg · 9,81 N/kg · 322 m ≈ 2,5 · 10⁵ J'],['P:','252 706 J : 2400 s ≈ <b>1,0 · 10² W</b> (≈ 105 W)']]) },
+  { type:'num', q:'Ein Radfahrer wiegt zusammen mit Rennrad <b>78 kg</b>. Mit einer Leistung von <b>70 W</b> überwindet er einen Anstieg von <b>450 m</b>.',
+    ask:'Berechne die benötigte Zeit.', lbl:'t =', units:['s','min','h','W'], ans:4919, dim:'T',
+    tip:'1. W<sub>Hub</sub> = m · g · h<br>2. P = W : t &nbsp;⇔&nbsp; t = W : P',
+    sol:sol([['W<sub>Hub</sub>:','78 kg · 9,81 N/kg · 450 m ≈ 344 000 J'],['Umstellen:','t = W : P'],['t:','344 331 J : 70 W ≈ 4900 s ≈ <b>82 min</b>']]) },
+  { type:'num', q:'Faustregel: Ein trainierter Bergsteiger schafft <b>300 Höhenmeter pro Stunde</b>. Er hat eine Masse von <b>80 kg</b>.',
+    ask:'Berechne seine Hubleistung.', lbl:'P =', units:['W','kW','J','N'], ans:65.4, dim:'P',
+    tip:'W<sub>Hub</sub> = m · g · h und t = 1 h = 3600 s',
+    sol:sol([['W<sub>Hub</sub>:','80 kg · 9,81 N/kg · 300 m ≈ 235 000 J'],['P:','235 440 J : 3600 s ≈ <b>65 W</b>']]) },
+  { type:'num', q:'Der Motor einer Seilwinde leistet <b>8,0 kW</b>. Er hebt einen Container in <b>1,5 min</b> um <b>30 m</b> an.',
+    ask:'Berechne die Masse des Containers.', lbl:'m =', units:['kg','t','N','g'], ans:2446.5, dim:'M',
+    tip:'1. W = P · t (8,0 kW = 8000 W; 1,5 min = 90 s)<br>2. W<sub>Hub</sub> = m · g · h &nbsp;⇔&nbsp; m = W : (g · h)',
+    sol:sol([['W:','8000 W · 90 s = 720 000 J'],['m:','720 000 J : (9,81 N/kg · 30 m) ≈ 2450 kg ≈ <b>2,4 t</b>']]) },
+  { type:'num', q:'Treppenlauf auf den Messeturm Frankfurt: <b>222 Höhenmeter</b>. Der Sieger (<b>68 kg</b>) brauchte <b>6 min 26 s</b>.',
+    ask:'Berechne seine durchschnittliche Leistung.', lbl:'P =', units:['W','kW','J','N'], ans:383.7, dim:'P',
+    tip:'t = 386 s. Dann W<sub>Hub</sub> = m · g · h und P = W : t.',
+    sol:sol([['W<sub>Hub</sub>:','68 kg · 9,81 N/kg · 222 m ≈ 148 000 J'],['t:','6 min 26 s = 386 s'],['P:','148 093 J : 386 s ≈ 384 W ≈ <b>0,38 kW</b>']]) },
+  { type:'mc', q:'Ein Kran hebt einen Container in 5,5 min auf 42 m Höhe. Wie lange bräuchte ein Kran mit <b>doppelter Leistung</b>?',
+    opts:['11 min','5,5 min','2,75 min','1,4 min'], a:2, why:'t = W : P. Doppelte Leistung bei gleicher Arbeit → halbe Zeit.' },
+]},
+
+/* ---------------- Leistung + Wirkungsgrad ---------------- */
+{ id:'kombi', nr:'Plus', title:'Leistung & Wirkungsgrad', icon:'🔌', color:'#3a6fb0', bg:'#e6eef8',
+  desc:'η = P_nutz : P_zu – Motoren, Kran, Pumpe',
+  steps:[
+  { type:'info', title:'Wirkungsgrad mit Leistungen', html:`
+    <p>Der Wirkungsgrad lässt sich genauso mit <b>Leistungen</b> berechnen:</p>
+    <div class="merke"><b class="h">Merke</b>
+      <div class="formula">η = ${fr('W<sub>nutz</sub>','W<sub>zu</sub>')} = ${fr('P<sub>nutz</sub>','P<sub>zu</sub>')}</div></div>
+    <p><b>P<sub>zu</sub></b> = zugeführte (aufgenommene) Leistung, z. B. elektrische Leistung eines Motors<br>
+       <b>P<sub>nutz</sub></b> = abgegebene, nutzbare (mechanische) Leistung</p>
+    <div class="box tip"><b>Umstellen:</b> &nbsp; P<sub>nutz</sub> = η · P<sub>zu</sub> &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>zu</sub> = P<sub>nutz</sub> : η<br>
+    <b>Verlustleistung:</b> &nbsp; P<sub>Verlust</sub> = P<sub>zu</sub> − P<sub>nutz</sub> (meist Wärme)</div>` },
+  { type:'mc', q:'Ein Motor hat einen Wirkungsgrad von 75 %. Mit welcher Formel berechnest du die Nutzleistung?',
+    opts:['P<sub>nutz</sub> = P<sub>zu</sub> : η','P<sub>nutz</sub> = η · P<sub>zu</sub>','P<sub>nutz</sub> = P<sub>zu</sub> − η','P<sub>nutz</sub> = η : P<sub>zu</sub>'], a:1,
+    why:'η = P<sub>nutz</sub> : P<sub>zu</sub> &nbsp;| · P<sub>zu</sub> &nbsp;→&nbsp; P<sub>nutz</sub> = η · P<sub>zu</sub>' },
+  { type:'num', q:'<b>Bohrmaschine:</b> Der Elektromotor nimmt eine elektrische Leistung von <b>800 W</b> auf. Sein Wirkungsgrad beträgt <b>75 %</b>.',
+    ask:'a) Berechne die Nutzleistung (mechanische Leistung).', lbl:'P<sub>nutz</sub> =', units:['W','kW','J','%'], ans:600, dim:'P',
+    tip:'P<sub>nutz</sub> = η · P<sub>zu</sub> mit η = 0,75',
+    sol:sol([['Rechnung:','P<sub>nutz</sub> = 0,75 · 800 W = <b>600 W</b>']]) },
+  { type:'num', q:'<b>Bohrmaschine:</b> Nutzleistung 600 W.',
+    ask:'b) Berechne die Nutzarbeit in 2,0 Minuten.', lbl:'W<sub>nutz</sub> =', units:['J','kJ','W','s'], ans:72000, dim:'E',
+    tip:'W = P · t. Zeit in Sekunden: 2,0 min = 120 s.',
+    sol:sol([['Rechnung:','W<sub>nutz</sub> = 600 W · 120 s = 72 000 J = <b>72 kJ</b>']]) },
+  { type:'num', q:'<b>Bohrmaschine:</b> aufgenommen 800 W, Nutzleistung 600 W.',
+    ask:'c) Wie viel Energie wird in 2,0 min in Wärme umgewandelt?', lbl:'W<sub>Wärme</sub> =', units:['J','kJ','W','s'], ans:24000, dim:'E',
+    tip:'Verlustleistung = 800 W − 600 W. Dann mal 120 s.',
+    sol:sol([['Verlustleistung:','800 W − 600 W = 200 W'],['Wärme:','200 W · 120 s = 24 000 J = <b>24 kJ</b>']]) },
+  { type:'num', q:'<b>Rasenmäher:</b> Der Elektromotor gibt eine Nutzleistung von <b>1,2 kW</b> ab. Sein Wirkungsgrad beträgt <b>80 %</b>.',
+    ask:'a) Berechne die zugeführte elektrische Leistung.', lbl:'P<sub>zu</sub> =', units:['W','kW','J','%'], ans:1500, dim:'P',
+    tip:'P<sub>zu</sub> = P<sub>nutz</sub> : η = 1200 W : 0,80',
+    sol:sol([['Rechnung:','P<sub>zu</sub> = 1200 W : 0,80 = 1500 W = <b>1,5 kW</b>']]) },
+  { type:'num', q:'<b>Rasenmäher:</b> Nutzleistung 1,2 kW.',
+    ask:'b) Berechne die Nutzarbeit in 5,0 Minuten.', lbl:'W<sub>nutz</sub> =', units:['J','kJ','MJ','W'], ans:360000, dim:'E',
+    tip:'W = P · t mit 5,0 min = 300 s und 1,2 kW = 1200 W.',
+    sol:sol([['Rechnung:','W<sub>nutz</sub> = 1200 W · 300 s = 360 000 J = <b>360 kJ</b>']]) },
+  { type:'num', q:'<b>Elektromotor:</b> Einem Elektromotor wird eine elektrische Leistung von <b>25 kW</b> zugeführt. Sein Wirkungsgrad beträgt <b>68 %</b>.',
+    ask:'a) Berechne die Nutzleistung.', lbl:'P<sub>nutz</sub> =', units:['W','kW','J','%'], ans:17000, dim:'P',
+    tip:'P<sub>nutz</sub> = η · P<sub>zu</sub> mit η = 0,68',
+    sol:sol([['Rechnung:','P<sub>nutz</sub> = 0,68 · 25 kW = <b>17 kW</b>']]) },
+  { type:'num', q:'<b>Elektromotor:</b> Ein Nachfolgemodell hat einen Wirkungsgrad von <b>73 %</b> und liefert die gleiche Nutzleistung von <b>17 kW</b>.',
+    ask:'b) Berechne die zugeführte elektrische Leistung des neuen Modells.', lbl:'P<sub>zu</sub> =', units:['W','kW','J','%'], ans:23288, dim:'P',
+    tip:'P<sub>zu</sub> = P<sub>nutz</sub> : η mit η = 0,73. Überlege vorher: Bei besserem Wirkungsgrad muss weniger zugeführt werden als 25 kW!',
+    sol:sol([['Formel:','P<sub>zu</sub> = P<sub>nutz</sub> : η'],['Rechnung:','P<sub>zu</sub> = 17 kW : 0,73 ≈ <b>23 kW</b>'],['Kontrolle:','weniger als 25 kW – passt, denn der neue Motor ist besser.']]) },
+  { type:'num', q:'<b>Springbrunnenpumpe „Teichrose“:</b> max. Fördermenge <b>2500 l pro Stunde</b>, Förderhöhe <b>2,8 m</b>, zugeführte Leistung <b>43 W</b>. (1 l Wasser ≈ 1 kg)',
+    ask:'a) Berechne die Nutzleistung der Pumpe.', lbl:'P<sub>nutz</sub> =', units:['W','kW','J','%'], ans:19.08, dim:'P', tol:.04,
+    tip:'1. W<sub>nutz</sub> = m · g · h für die Wassermenge einer Stunde (m = 2500 kg)<br>2. P<sub>nutz</sub> = W<sub>nutz</sub> : t mit t = 1 h = 3600 s',
+    sol:sol([['m:','2500 l Wasser ≈ 2500 kg'],['W<sub>nutz</sub>:','2500 kg · 9,81 N/kg · 2,8 m ≈ 69 · 10³ J'],['P<sub>nutz</sub>:','69 000 J : 3600 s ≈ <b>19 W</b>']]) },
+  { type:'num', q:'<b>Springbrunnenpumpe:</b> Nutzleistung 19 W, zugeführte Leistung 43 W.',
+    ask:'b) Berechne den Wirkungsgrad der Pumpe.', lbl:'η =', units:['%','ohne Einheit','W'], ans:0.4419, dim:'R', tol:.03,
+    tip:'η = P<sub>nutz</sub> : P<sub>zu</sub>',
+    sol:sol([['Rechnung:','η = 19 W : 43 W ≈ 0,44 = <b>44 %</b>']]) },
+  { type:'num', q:'<b>Baukran:</b> Ein Betonteil (<b>1,5 t</b>) wird in <b>40 s</b> gleichmäßig um <b>24 m</b> gehoben. Der Motor nimmt <b>12 kW</b> auf.',
+    ask:'a) Berechne die Hubarbeit am Betonteil.', lbl:'W<sub>Hub</sub> =', units:['J','kJ','MJ','W'], ans:353160, dim:'E',
+    tip:'W<sub>Hub</sub> = m · g · h mit 1,5 t = 1500 kg',
+    sol:sol([['Rechnung:','W<sub>Hub</sub> = 1500 kg · 9,81 N/kg · 24 m = 353 160 J ≈ <b>353 kJ</b>']]) },
+  { type:'num', q:'<b>Baukran:</b> W<sub>Hub</sub> ≈ 353 kJ in 40 s, aufgenommene Leistung 12 kW.',
+    ask:'b) Berechne die Nutzleistung des Krans.', lbl:'P<sub>nutz</sub> =', units:['W','kW','J','%'], ans:8829, dim:'P',
+    tip:'P<sub>nutz</sub> = W<sub>Hub</sub> : t',
+    sol:sol([['Rechnung:','P<sub>nutz</sub> = 353 160 J : 40 s ≈ 8830 W ≈ <b>8,8 kW</b>']]) },
+  { type:'num', q:'<b>Baukran:</b> P<sub>nutz</sub> ≈ 8,8 kW, P<sub>zu</sub> = 12 kW.',
+    ask:'c) Berechne den Wirkungsgrad des Krans.', lbl:'η =', units:['%','ohne Einheit','W'], ans:0.7358, dim:'R',
+    tip:'η = P<sub>nutz</sub> : P<sub>zu</sub>',
+    sol:sol([['Rechnung:','η = 8830 W : 12 000 W ≈ 0,74 = <b>74 %</b>']]) },
+  { type:'num', q:'<b>Baukran:</b> Ein moderner Kran hat bei gleicher aufgenommener Leistung (12 kW) einen Wirkungsgrad von <b>85 %</b>.',
+    ask:'d) Wie lange braucht er für denselben Hubvorgang (353 kJ)?', lbl:'t =', units:['s','min','W','J'], ans:34.62, dim:'T',
+    tip:'1. P<sub>nutz</sub> = 0,85 · 12 000 W<br>2. t = W<sub>Hub</sub> : P<sub>nutz</sub>',
+    sol:sol([['P<sub>nutz</sub>:','0,85 · 12 000 W = 10 200 W'],['t:','353 160 J : 10 200 W ≈ <b>35 s</b>']]) },
+  { type:'num', q:'<b>Pumpe:</b> Eine Pumpe fördert Wasser in einen <b>30 m</b> höher liegenden Hochbehälter. Sie nimmt <b>2,2 kW</b> auf und hat einen Wirkungsgrad von <b>60 %</b>.',
+    ask:'a) Berechne die Nutzleistung der Pumpe.', lbl:'P<sub>nutz</sub> =', units:['W','kW','J','%'], ans:1320, dim:'P',
+    tip:'P<sub>nutz</sub> = η · P<sub>zu</sub>', sol:sol([['Rechnung:','P<sub>nutz</sub> = 0,60 · 2200 W = <b>1320 W</b>']]) },
+  { type:'num', q:'<b>Pumpe:</b> P<sub>nutz</sub> = 1320 W, Förderhöhe 30 m. (1 Liter Wasser hat die Masse 1 kg.)',
+    ask:'b) Wie viele Liter Wasser pumpt sie pro Minute nach oben?', lbl:'m =', units:['Liter','kg','N','J'], ans:269.1, dim:'M',
+    tip:'1. W<sub>nutz</sub> in 60 s = 1320 W · 60 s<br>2. m = W : (g · h)',
+    sol:sol([['W in 60 s:','1320 W · 60 s = 79 200 J'],['m:','79 200 J : (9,81 N/kg · 30 m) ≈ 269 kg → <b>etwa 270 Liter</b>']]) },
+  { type:'num', q:'<b>Pumpe:</b> P<sub>nutz</sub> = 1320 W, Förderhöhe 30 m, η = 60 %.',
+    ask:'c) Wie lange braucht sie für 10 000 Liter?', lbl:'t =', units:['s','min','h','W'], ans:2229.5, dim:'T',
+    tip:'1. W<sub>nutz</sub> = m · g · h (m = 10 000 kg)<br>2. t = W<sub>nutz</sub> : P<sub>nutz</sub>',
+    sol:sol([['W<sub>nutz</sub>:','10 000 kg · 9,81 N/kg · 30 m = 2 943 000 J'],['t:','2 943 000 J : 1320 W ≈ 2230 s ≈ <b>37 min</b>']]) },
+  { type:'num', q:'<b>Pumpe:</b> Für die 10 000 Liter wird eine Nutzarbeit von 2 943 000 J verrichtet. η = 60 %.',
+    ask:'d) Wie viel Energie nimmt die Pumpe insgesamt auf?', lbl:'W<sub>zu</sub> =', units:['J','kJ','MJ','W'], ans:4905000, dim:'E',
+    tip:'W<sub>zu</sub> = W<sub>nutz</sub> : η',
+    sol:sol([['Rechnung:','W<sub>zu</sub> = 2 943 000 J : 0,60 ≈ 4 900 000 J = <b>4,9 MJ</b>'],['Kontrolle:','2200 W · 2230 s ≈ 4,9 MJ']]) },
+]},
+];
+
+/* ---------------- Abschlusstest ---------------- */
+const TEST = { id:'test', nr:'Test', title:'Abschlusstest', icon:'🏁', color:'#1d2733', bg:'#e6e8eb', test:true,
+  desc:'12 gemischte Aufgaben – zeig, was du kannst!',
+  steps:[
+  { ch:'leistung', type:'mc', q:'Welche Einheit hat die <b>Leistung</b>?', opts:['Joule (J)','Newton (N)','Watt (W)','Newtonmeter (Nm)'], a:2, why:'[P] = 1 J/s = 1 W' },
+  { ch:'arbeit', type:'mc', q:'In welchem Fall wird <b>keine</b> Arbeit im physikalischen Sinn verrichtet?',
+    opts:['Ein Koffer wird in den Kofferraum gehoben.','Ein Koffer wird am Bahnsteig ruhig festgehalten.','Ein Koffer wird gegen die Reibung über den Boden geschoben.','Ein Bogen wird gespannt.'], a:1, why:'Beim Festhalten wird kein Weg zurückgelegt.' },
+  { ch:'arbeit', type:'num', q:'Eine Kiste wird mit <b>250 N</b> (parallel zum Weg) <b>6,0 m</b> weit gezogen.', ask:'Berechne die Arbeit.', lbl:'W =', units:['J','kJ','N','W'], ans:1500, dim:'E',
+    tip:'W = F · s', sol:sol([['Rechnung:','W = 250 N · 6,0 m = <b>1500 J = 1,5 kJ</b>']]) },
+  { ch:'arten', type:'num', q:'Ein Sack Zement (<b>50 kg</b>) wird <b>3,0 m</b> hoch auf ein Gerüst gehoben.', ask:'Berechne die Hubarbeit.', lbl:'W<sub>Hub</sub> =', units:['J','kJ','N','W'], ans:1471.5, dim:'E',
+    tip:'W<sub>Hub</sub> = m · g · h', sol:sol([['Rechnung:','W<sub>Hub</sub> = 50 kg · 9,81 N/kg · 3,0 m ≈ <b>1,5 kJ</b>']]) },
+  { ch:'arten', type:'cls', q:'Ordne die Arbeitsform zu.', cats:['Hub','Reibung','Verformung','Beschleunigung'], items:[
+    {t:'Ein Bogenschütze spannt seinen Bogen.', a:2, why:'Der Bogen wird verformt.'},
+    {t:'Ein Aufzug fährt nach oben.', a:0, why:'Die Kabine wird angehoben.'},
+    {t:'Ein Sprinter startet aus dem Startblock.', a:3, why:'Er wird schneller.'},
+    {t:'Ein Schlitten wird auf ebenem Schnee gezogen.', a:1, why:'Der Schlitten wird gegen die Reibungskraft bewegt.'}
+  ]},
+  { ch:'arbeit', type:'mc', q:'Was besagt die <b>Goldene Regel der Mechanik</b>?',
+    opts:['Was man an Kraft spart, muss man an Weg zusätzlich zurücklegen.','Mit Maschinen spart man immer Arbeit.','Je größer die Kraft, desto kürzer die Zeit.','Arbeit ist Kraft mal Zeit.'], a:0, why:'Kraft sparen → längerer Weg; die Arbeit wird dadurch nicht kleiner.' },
+  { ch:'eta', type:'mc', q:'Wie lautet die Formel für den <b>Wirkungsgrad</b>?',
+    opts:[`η = W<sub>zu</sub> : W<sub>nutz</sub>`,`η = W<sub>nutz</sub> : W<sub>zu</sub>`,`η = W<sub>nutz</sub> · W<sub>zu</sub>`,`η = W<sub>zu</sub> − W<sub>nutz</sub>`], a:1, why:'η = Nutzarbeit : zugeführte Arbeit' },
+  { ch:'eta', type:'num', q:'Bei einem Flaschenzug beträgt die Nutzarbeit <b>600 J</b>, die zugeführte Arbeit <b>750 J</b>.', ask:'Berechne den Wirkungsgrad.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.8, dim:'R',
+    tip:'η = W<sub>nutz</sub> : W<sub>zu</sub>', sol:sol([['Rechnung:','η = 600 J : 750 J = 0,80 = <b>80 %</b>']]) },
+  { ch:'eta', type:'num', q:'Ein Fass (<b>60 kg</b>) wird über eine <b>4,0 m</b> lange Rampe <b>1,5 m</b> hoch gezogen. Die Zugkraft beträgt <b>300 N</b>.', ask:'Berechne den Wirkungsgrad der Rampe.', lbl:'η =', units:['%','ohne Einheit','J'], ans:0.7358, dim:'R',
+    tip:'W<sub>nutz</sub> = m · g · h; W<sub>zu</sub> = F · s', sol:sol([['W<sub>nutz</sub>:','60 kg · 9,81 N/kg · 1,5 m ≈ 883 J'],['W<sub>zu</sub>:','300 N · 4,0 m = 1200 J'],['η:','883 J : 1200 J ≈ <b>74 %</b>']]) },
+  { ch:'leistung', type:'num', q:'Ein Motor hebt eine Last von <b>200 kg</b> in <b>30 s</b> um <b>12 m</b> an.', ask:'Berechne die Leistung des Motors.', lbl:'P =', units:['W','kW','J','N'], ans:784.8, dim:'P',
+    tip:'W<sub>Hub</sub> = m · g · h; P = W : t', sol:sol([['W<sub>Hub</sub>:','200 kg · 9,81 N/kg · 12 m = 23 544 J'],['P:','23 544 J : 30 s ≈ <b>785 W</b>']]) },
+  { ch:'leistung', type:'num', q:'Ein Kran mit <b>5,0 kW</b> Leistung hebt eine Last von <b>2,0 t</b> eine Minute lang.', ask:'Wie hoch wird die Last gehoben?', lbl:'h =', units:['m','km','cm','J'], ans:15.29, dim:'L',
+    tip:'1. W = P · t (1 min = 60 s)<br>2. h = W : (m · g)', sol:sol([['W:','5000 W · 60 s = 300 000 J'],['h:','300 000 J : (2000 kg · 9,81 N/kg) ≈ <b>15 m</b>']]) },
+  { ch:'kombi', type:'num', q:'Ein Elektromotor nimmt <b>2,0 kW</b> auf und gibt <b>1,7 kW</b> als mechanische Leistung ab.', ask:'Berechne seinen Wirkungsgrad.', lbl:'η =', units:['%','ohne Einheit','W'], ans:0.85, dim:'R',
+    tip:'η = P<sub>nutz</sub> : P<sub>zu</sub>', sol:sol([['Rechnung:','η = 1,7 kW : 2,0 kW = 0,85 = <b>85 %</b>']]) },
+]};
+
+const ALL = [...COURSE, TEST];
+
+/* =========================================================
+   Zustand
+   ========================================================= */
+let S = null; // {ch, i, res:[], cur:{...}}
+const app = $('#app'), nav = $('#nav'), navin = $('#navin');
+const isTask = st => st.type !== 'info';
+
+function setColor(c, bg){ document.documentElement.style.setProperty('--c', c); document.documentElement.style.setProperty('--cbg', bg); }
+
+/* =========================================================
+   Startseite
+   ========================================================= */
+function home(){
+  S = null; nav.hidden = true; setColor('#e4572e','#fdebe5');
+  app.innerHTML = '';
+  const hero = h('div','hero',`<div class="badge">🔧</div><div><div class="muted" style="font-weight:700;font-size:.85rem;letter-spacing:.05em">PHYSIK 9 · WIEDERHOLUNG</div>
+    <h1>Arbeit, Leistung &amp; Wirkungsgrad</h1><div class="muted">Arbeite die Kapitel der Reihe nach durch. Am Ende wartet der Abschlusstest.</div></div>`);
+  app.append(hero);
+  const tiles = h('div','tiles');
+  ALL.forEach(ch => {
+    const p = PROG[ch.id];
+    const n = ch.steps.filter(isTask).length;
+    const pct = p ? Math.round(p.best*100) : 0;
+    const t = h('button','tile');
+    t.innerHTML = `<div class="top"><div class="ic" style="background:${ch.bg}">${ch.icon}</div>
+      <div><div class="num" style="color:${ch.color}">${ch.nr}</div><div class="tt">${ch.title}</div></div></div>
+      <div class="ds">${ch.desc}</div>
+      <div class="bar"><i style="width:${p?Math.max(pct,4):0}%;background:${ch.color}"></i></div>
+      <div class="st"><span>${n} Aufgaben</span><span>${p ? (pct>=80?'⭐ ':'')+pct+' % selbst gelöst' : 'noch offen'}</span></div>`;
+    t.onclick = () => start(ch);
+    tiles.append(t);
+  });
+  const f = h('button','tile');
+  f.innerHTML = `<div class="top"><div class="ic" style="background:#eee8dc">📋</div><div><div class="num muted">Spickzettel</div><div class="tt">Formelsammlung</div></div></div>
+    <div class="ds">Alle Formeln, Einheiten und das Lösungsschema auf einen Blick.</div>`;
+  f.onclick = formeln;
+  tiles.append(f);
+  app.append(tiles);
+  const foot = h('div','homefoot',`<span>Tipp: Rechne mit g = 9,81 N/kg und runde sinnvoll.</span>`);
+  const rs = h('button','link','Fortschritt zurücksetzen');
+  rs.onclick = () => { if(confirmReset()){ PROG={}; store.set(PROG); home(); } };
+  foot.append(rs); app.append(foot);
+  window.scrollTo(0,0);
+}
+let resetArmed = false;
+function confirmReset(){ // ohne Browser-Dialog: zweimal tippen
+  if(resetArmed){ resetArmed=false; return true; }
+  resetArmed = true; const b = $('.homefoot .link'); if(b){ b.textContent='Wirklich zurücksetzen? Nochmal tippen'; b.style.color='#d64545'; }
+  setTimeout(()=>{ resetArmed=false; const b=$('.homefoot .link'); if(b){ b.textContent='Fortschritt zurücksetzen'; b.style.color=''; } }, 3500);
+  return false;
+}
+
+/* =========================================================
+   Formelsammlung
+   ========================================================= */
+function formeln(){
+  S = null; nav.hidden = true; setColor('#1d2733','#e6e8eb');
+  app.innerHTML = '';
+  const head = h('div','chead');
+  const hb = h('button','home-btn','⌂'); hb.setAttribute('aria-label','Zur Übersicht'); hb.onclick = home;
+  head.append(hb, h('div','ttl','<small>Spickzettel</small><b>Formelsammlung</b>'));
+  app.append(head);
+  const g = h('div','fgrid');
+  const card = (t, body) => h('div','fcard',`<h3>${t}</h3>${body}`);
+  g.append(
+    card('Mechanische Arbeit', `<div class="formula">W = F · s</div><div style="text-align:center">${svgDreieck('W','F','s','#e4572e')}</div><p class="sm">[W] = 1 J = 1 Nm · Kraft konstant und parallel zum Weg</p>`),
+    card('Hubarbeit', `<div class="formula fs">W<sub>Hub</sub> = F<sub>G</sub> · h = m · g · h</div><div class="formula fs">F<sub>G</sub> = m · g</div><p class="sm">g = 9,81 N/kg</p>`),
+    card('Reibungsarbeit', `<div class="formula fs">W<sub>R</sub> = F<sub>Z</sub> · s</div><p class="sm">Zugkraft gegen die Reibungskraft</p>`),
+    card('Leistung', `<div class="formula">P = ${fr('W','t')}</div><div style="text-align:center">${svgDreieck('W','P','t','#d98a00')}</div><p class="sm">[P] = 1 J/s = 1 W · 1 kW = 1000 W · 1 MW = 10⁶ W</p>`),
+    card('Wirkungsgrad', `<div class="formula">η = ${fr('W<sub>nutz</sub>','W<sub>zu</sub>')} = ${fr('P<sub>nutz</sub>','P<sub>zu</sub>')}</div><div style="text-align:center">${svgDreieck('W<tspan font-size=\'15\' dy=\'5\'>nutz</tspan>','η','W<tspan font-size=\'13\' dy=\'5\'>zu</tspan>','#7b5ea7')}</div><p class="sm">ohne Einheit, oft in % · immer kleiner als 100 %</p>`),
+    card('Goldene Regel der Mechanik', `<p>Was man an <b>Kraft</b> spart, muss man an <b>Weg</b> zusätzlich zurücklegen.</p><p class="sm">Flaschenzug mit n tragenden Seilstücken: s = n · Δh</p>`),
+    card('Umrechnen', `<table class="t" style="font-size:.9rem"><tr><td>1 kJ = 1000 J</td><td>1 MJ = 10⁶ J</td></tr><tr><td>1 kN = 1000 N</td><td>1 kW = 1000 W</td></tr>
+      <tr><td>1 t = 1000 kg</td><td>1 g = 0,001 kg</td></tr><tr><td>1 cm = 0,01 m</td><td>1 mm = 0,001 m</td></tr><tr><td>1 min = 60 s</td><td>1 h = 3600 s</td></tr></table>`),
+    card('So löst du Rechenaufgaben', `<ol class="steps"><li><b>Gegeben:</b> Größen notieren, in Grundeinheiten umrechnen</li><li><b>Gesucht:</b> Was soll berechnet werden?</li><li><b>Formel</b> aufschreiben und ggf. umstellen</li><li><b>Rechnung</b> mit Einheiten</li><li><b>Ergebnis</b> sinnvoll runden</li></ol>`)
+  );
+  app.append(g);
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   Kapitel
+   ========================================================= */
+function start(ch){
+  setColor(ch.color, ch.bg);
+  S = { ch, i:0, res: ch.steps.map(()=>null) };
+  render();
+}
+
+function render(){
+  const {ch, i} = S;
+  const st = ch.steps[i];
+  app.innerHTML = '';
+  const head = h('div','chead');
+  const hb = h('button','home-btn','⌂'); hb.setAttribute('aria-label','Zur Übersicht'); hb.onclick = home;
+  head.append(hb, h('div','ttl',`<small>${ch.nr} · ${ch.title}</small><b>${st.title || (st.type==='info'?'Wissen':'Aufgabe')}</b>`));
+  app.append(head);
+  const dots = h('div','dots');
+  ch.steps.forEach((s,k)=>{
+    const d = h('i'); const r = S.res[k];
+    if(k===i) d.className='cur'; else if(r==='ok') d.className='ok'; else if(r==='no') d.className='no'; else if(r==='seen') d.className='seen';
+    dots.append(d);
+  });
+  app.append(dots);
+
+  const card = h('div','card');
+  app.append(card);
+  S.cur = { done:false, attempts:0, check:null, solved:false };
+  const kindLabel = {info:'Wissen', mc:'Auswählen', num:'Rechnen', gap:'Lückentext', cls:'Zuordnen'}[st.type];
+  card.append(h('span','kind', kindLabel));
+  if(st.type==='info'){ card.append(h('h2',null,st.title)); card.append(h('div',null,st.html)); S.cur.done=true; if(!S.res[i]) S.res[i]='seen'; }
+  else if(st.type==='mc') renderMC(card, st);
+  else if(st.type==='num') renderNum(card, st);
+  else if(st.type==='gap') renderGap(card, st);
+  else if(st.type==='cls') renderCls(card, st);
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+function renderNav(){
+  const {ch, i} = S, st = ch.steps[i];
+  nav.hidden = false; navin.innerHTML = '';
+  const back = h('button','nb','←'); back.setAttribute('aria-label','Zurück');
+  back.disabled = i===0; back.onclick = () => { S.i--; render(); };
+  navin.append(back, h('span','pos',`${i+1} / ${ch.steps.length}`));
+  const last = i===ch.steps.length-1;
+  if(S.cur.check && !S.cur.done){
+    const skip = h('button','nb skip','Überspringen');
+    skip.onclick = () => { if(!S.res[i]) S.res[i]='no'; next(); };
+    const chk = h('button','nb check','Prüfen');
+    chk.onclick = () => S.cur.check();
+    navin.append(skip, chk);
+  } else if(!S.cur.done){ // MC: Antwort durch Antippen
+    const skip = h('button','nb skip','Überspringen'); skip.style.marginLeft='auto';
+    skip.onclick = () => { if(!S.res[i]) S.res[i]='no'; next(); };
+    navin.append(skip);
+  } else {
+    const nx = h('button','nb main', last ? 'Fertig ✓' : 'Weiter →');
+    nx.onclick = next; navin.append(nx);
+  }
+}
+function next(){ if(S.i < S.ch.steps.length-1){ S.i++; render(); } else finish(); }
+function markDone(ok){
+  const i = S.i;
+  if(S.res[i] !== 'ok') S.res[i] = ok ? 'ok' : 'no';
+  S.cur.done = true; renderNav();
+}
+function feedback(card, cls, html){
+  let fb = $('.fb', card); if(!fb){ fb = h('div','fb'); card.append(fb); }
+  fb.className = 'fb show '+cls; fb.innerHTML = html;
+  return fb;
+}
+
+/* ---------- Multiple Choice ---------- */
+function renderMC(card, st){
+  card.append(h('div','q',st.q));
+  const opts = h('div','opts'+(st.opts.length===4 && st.opts.every(o=>o.length<60)?' grid2':''));
+  const order = shuffle(st.opts.map((_,k)=>k));
+  let first = true;
+  order.forEach((k,pos)=>{
+    const b = h('button','opt',`<span class="ltr">${'ABCD'[pos]}</span><span>${st.opts[k]}</span>`);
+    b.onclick = () => {
+      if(S.cur.done) return;
+      if(k===st.a){
+        b.classList.add('ok');
+        opts.querySelectorAll('.opt').forEach(o=>o.disabled=true);
+        feedback(card,'ok',`${first?'Richtig! 🎉':'Jetzt stimmt’s.'}<div class="ex">${st.why||''}</div>`);
+        markDone(first);
+      } else {
+        first = false; b.classList.add('bad','shake'); b.disabled = true;
+        feedback(card,'bad','Leider nicht. Versuch es noch einmal!');
+      }
+    };
+    opts.append(b);
+  });
+  card.append(opts);
+}
+
+/* ---------- Rechenaufgabe mit Bildschirm-Tastatur ---------- */
+function renderNum(card, st){
+  const wrap = h('div','task-num');
+  const left = h('div');
+  left.append(h('div','q',st.q), h('div','ask',st.ask));
+  const helpers = h('div','helpers');
+  const tipB = h('button','hb','💡 Tipp');
+  const solB = h('button','hb sol','Lösung zeigen'); solB.hidden = true;
+  helpers.append(tipB, solB); left.append(helpers);
+  const boxes = h('div'); left.append(boxes);
+  tipB.onclick = () => { if(!$('.box.tip',boxes)) boxes.prepend(h('div','box tip','💡 '+st.tip)); tipB.hidden = true; };
+  solB.onclick = () => { showSol(); };
+  function showSol(){ if(!$('.box.sol',boxes)) boxes.append(h('div','box sol','<b>Lösung</b>'+st.sol)); solB.hidden = true;
+    if(!S.cur.done){ disp.classList.remove('bad'); markDone(false); } }
+
+  const pad = h('div','numpad');
+  const entry = h('div','entry');
+  entry.append(h('span','lbl',st.lbl));
+  const disp = h('div','display empty'); entry.append(disp);
+  pad.append(entry);
+  let val = '', unit = st.units.length===1 ? st.units[0] : null;
+  const units = h('div','units'); units.append(h('span','lab', st.units.length>1 ? 'Einheit wählen:' : 'Einheit:'));
+  st.units.forEach(u => {
+    const b = h('button','ub'+(u===unit?' on':''), u);
+    b.onclick = () => { if(S.cur.done) return; unit = u; units.querySelectorAll('.ub').forEach(x=>x.classList.toggle('on', x===b)); show(); };
+    units.append(b);
+  });
+  pad.append(units);
+  const keys = h('div','keys');
+  ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(k=>{
+    const b = h('button','k'+(k===','||k==='⌫'?' fn':''), k);
+    b.onclick = () => press(k); keys.append(b);
+  });
+  pad.append(keys);
+  wrap.append(left, pad);
+  card.append(wrap);
+
+  function show(){
+    disp.classList.remove('ok','bad');
+    disp.classList.toggle('empty', !val);
+    disp.innerHTML = val ? `${val}${unit?`<span class="u">${unit}</span>`:''}` : '';
+  }
+  function press(k){
+    if(S.cur.done) return;
+    if(k==='⌫') val = val.slice(0,-1);
+    else if(k===','){ if(!val.includes(',')) val = (val||'0') + ','; }
+    else { if(val.replace(',','').length < 10) val = (val==='0' ? k : val + k); }
+    show();
+  }
+  S.cur.key = (e) => {
+    if(/^[0-9]$/.test(e.key)) press(e.key);
+    else if(e.key===','||e.key==='.') press(',');
+    else if(e.key==='Backspace') press('⌫');
+    else if(e.key==='Enter' && S.cur.check && !S.cur.done) S.cur.check();
+  };
+
+  S.cur.check = () => {
+    if(!val || val===','){ feedback(left,'warn','Gib zuerst eine Zahl ein.'); return; }
+    if(!unit){ feedback(left,'warn','Wähle noch die passende Einheit.'); units.classList.add('shake'); setTimeout(()=>units.classList.remove('shake'),400); return; }
+    const x = parseFloat(val.replace(',','.'));
+    const [d,f] = UNITS[unit];
+    S.cur.attempts++;
+    const tol = st.tol ?? .03;
+    if(d !== st.dim){
+      disp.classList.add('bad');
+      feedback(left,'bad','Die Einheit passt nicht zur gesuchten Größe. Überlege: Wird eine Arbeit, eine Kraft, eine Leistung … gesucht?');
+    } else {
+      const v = x*f, rel = Math.abs(v-st.ans)/Math.abs(st.ans);
+      if(rel <= tol){
+        disp.classList.add('ok');
+        feedback(left,'ok',`Richtig! 🎉<div class="ex">Musterlösung zum Vergleichen:</div>`);
+        boxes.append(h('div','box sol',st.sol)); tipB.hidden = true; solB.hidden = true;
+        markDone(true); return;
+      }
+      disp.classList.add('bad');
+      const ratio = v/st.ans; const lg = Math.log10(Math.abs(ratio));
+      let msg = 'Das stimmt leider noch nicht.';
+      if(Math.abs(lg - Math.round(lg)) < .02 && Math.round(lg) !== 0) msg = 'Fast! Die Ziffern stimmen, aber die Größenordnung nicht. Prüfe die Umrechnung (cm → m, min → s, kJ → J, % → Dezimalzahl).';
+      else if(st.dim==='R' && Math.abs(x/100 - st.ans)/st.ans <= tol) msg = 'Fast! Du hast die Prozentzahl eingegeben – dann musst du auch „%“ als Einheit wählen.';
+      else if(st.dim==='T' && Math.abs(v*60 - st.ans)/st.ans <= tol) msg = 'Fast! Prüfe die Zeiteinheit (Sekunden oder Minuten?).';
+      feedback(left,'bad',msg + (S.cur.attempts>=2 ? '' : ' Nutze ruhig den Tipp.'));
+    }
+    if(S.cur.attempts>=2) solB.hidden = false;
+  };
+}
+document.addEventListener('keydown', e => { if(S && S.cur && S.cur.key && !S.cur.done) S.cur.key(e); });
+
+/* ---------- Lückentext ---------- */
+function renderGap(card, st){
+  card.append(h('h2',null,st.title), h('div','muted','Tippe ein Wort an – es landet in der markierten Lücke. Tippe eine gefüllte Lücke an, um sie zu leeren.'));
+  const parts = st.text.split(/\{([^}]+)\}/);
+  const txt = h('div','gaptext');
+  const gaps = [];
+  parts.forEach((p,k)=>{
+    if(k%2===0) txt.append(document.createTextNode(p));
+    else { const g = h('button','gap'); g.dataset.ans = p; g.dataset.val=''; txt.append(g); gaps.push(g); }
+  });
+  card.append(txt);
+  const words = shuffle([...gaps.map(g=>g.dataset.ans), ...(st.extra||[])]);
+  const bank = h('div','bank');
+  const chips = words.map(w=>{ const c = h('button','chip',w); c.dataset.w=w; bank.append(c); return c; });
+  card.append(bank);
+  let sel = 0;
+  const mark = () => { gaps.forEach((g,k)=>g.classList.toggle('sel', k===sel && !S.cur.done)); };
+  const nextEmpty = () => { const k = gaps.findIndex(g=>!g.dataset.val); return k<0 ? null : k; };
+  chips.forEach(c=> c.onclick = () => {
+    if(S.cur.done) return;
+    let k = (sel!=null && !gaps[sel].dataset.val) ? sel : nextEmpty(); if(k==null) return;
+    const g = gaps[k]; g.dataset.val = c.dataset.w; g.textContent = c.dataset.w; g.classList.add('filled'); g.classList.remove('bad');
+    c.classList.add('used'); sel = nextEmpty(); mark();
+  });
+  gaps.forEach((g,k)=> g.onclick = () => {
+    if(S.cur.done) return;
+    if(g.dataset.val){
+      const c = chips.find(c=>c.dataset.w===g.dataset.val && c.classList.contains('used')); if(c) c.classList.remove('used');
+      g.dataset.val=''; g.textContent=''; g.classList.remove('filled','bad');
+    }
+    sel = k; mark();
+  });
+  mark();
+  S.cur.check = () => {
+    if(gaps.some(g=>!g.dataset.val)){ feedback(card,'warn','Fülle zuerst alle Lücken.'); return; }
+    S.cur.attempts++;
+    let wrong = 0;
+    gaps.forEach(g=>{ const ok = g.dataset.val===g.dataset.ans; g.classList.toggle('ok',ok); g.classList.toggle('bad',!ok); if(!ok) wrong++; });
+    if(!wrong){ feedback(card,'ok','Alles richtig! 🎉'); markDone(true); mark(); return; }
+    if(S.cur.attempts>=2){
+      gaps.forEach(g=>{ g.textContent=g.dataset.ans; g.classList.remove('bad'); g.classList.add('ok'); });
+      feedback(card,'bad',`Hier ist die richtige Lösung – lies den Text noch einmal in Ruhe durch.`);
+      markDone(false); mark();
+    } else feedback(card,'bad',`${wrong} Lücke${wrong>1?'n sind':' ist'} noch falsch (rot). Tippe sie an, um sie zu leeren, und versuche es nochmal.`);
+  };
+}
+
+/* ---------- Zuordnen ---------- */
+function renderCls(card, st){
+  card.append(h('div','q',st.q));
+  const list = h('div','cls');
+  const rows = st.items.map(it=>{
+    const r = h('div','row'); r.append(h('div','tx',it.t));
+    const seg = h('div','seg'); r.dataset.v='';
+    st.cats.forEach((c,k)=>{ const b = h('button','sb',c); b.onclick = () => {
+      if(S.cur.done) return; r.dataset.v = k; r.classList.remove('bad','ok');
+      seg.querySelectorAll('.sb').forEach(x=>x.classList.toggle('on', x===b)); }; seg.append(b); });
+    r.append(seg); list.append(r); return r;
+  });
+  card.append(list);
+  S.cur.check = () => {
+    if(rows.some(r=>r.dataset.v==='')){ feedback(card,'warn','Triff zuerst für jede Zeile eine Auswahl.'); return; }
+    S.cur.attempts++;
+    let wrong = 0;
+    rows.forEach((r,k)=>{ const ok = +r.dataset.v===st.items[k].a; r.classList.toggle('ok',ok); r.classList.toggle('bad',!ok); if(!ok) wrong++; });
+    const explain = (all) => rows.forEach((r,k)=>{ if(!$('.why',r) && (all || r.classList.contains('bad'))) r.append(h('div','why','→ '+st.items[k].why)); });
+    if(!wrong){ explain(true); feedback(card,'ok','Alles richtig zugeordnet! 🎉'); markDone(true); return; }
+    if(S.cur.attempts>=2){
+      rows.forEach((r,k)=>{ r.querySelectorAll('.sb').forEach((x,j)=>x.classList.toggle('on', j===st.items[k].a)); r.classList.remove('bad'); r.classList.add('ok'); });
+      explain(true); feedback(card,'bad','Hier ist die richtige Zuordnung mit Begründung.'); markDone(false);
+    } else feedback(card,'bad',`${wrong} Zuordnung${wrong>1?'en sind':' ist'} noch falsch (rot markiert). Ändere sie und prüfe nochmal.`);
+  };
+}
+
+/* =========================================================
+   Kapitelende
+   ========================================================= */
+function finish(){
+  const {ch, res} = S;
+  const idx = ch.steps.map((s,k)=>k).filter(k=>isTask(ch.steps[k]));
+  const ok = idx.filter(k=>res[k]==='ok').length, n = idx.length;
+  const ratio = n ? ok/n : 1;
+  const prev = PROG[ch.id];
+  PROG[ch.id] = { best: Math.max(ratio, prev?prev.best:0), last: ratio };
+  store.set(PROG);
+  nav.hidden = true; app.innerHTML = '';
+  const stars = ratio>=.9?3:ratio>=.65?2:ratio>=.35?1:0;
+  const msg = ratio>=.9 ? 'Ausgezeichnet – du beherrschst das Thema!' : ratio>=.65 ? 'Gut gemacht! Schau dir die gelb markierten Aufgaben nochmal an.' : 'Wiederhole das Kapitel noch einmal – mit Tipp und Formelsammlung klappt es!';
+  const card = h('div','card end');
+  card.innerHTML = `<p class="big">${ch.test?'🏁':'🎯'}</p><h2>${ch.test?'Abschlusstest beendet':'Kapitel geschafft!'}</h2>
+    <div class="stars">${'★'.repeat(stars)}<span style="opacity:.2">${'★'.repeat(3-stars)}</span></div>
+    <p><b>${ok} von ${n}</b> Aufgaben selbst gelöst (${Math.round(ratio*100)} %)</p><p class="muted">${msg}</p>`;
+  if(ch.test){
+    const weak = {};
+    idx.forEach(k=>{ if(res[k]!=='ok'){ const c = ch.steps[k].ch; weak[c]=(weak[c]||0)+1; } });
+    const keys = Object.keys(weak);
+    const rec = h('div','rec');
+    rec.innerHTML = keys.length
+      ? '<b>Das solltest du nochmal wiederholen:</b><ul>' + keys.map(c=>{ const x = COURSE.find(y=>y.id===c); return `<li>${x.icon} ${x.nr} ${x.title} <span class="muted">(${weak[c]} Fehler)</span></li>`; }).join('') + '</ul>'
+      : '<b>Keine Lücken gefunden.</b> Du bist bestens vorbereitet! 💪';
+    card.append(rec);
+  }
+  const btns = h('div','btns');
+  const again = h('button','nb','↻ Nochmal'); again.onclick = () => start(ch);
+  const hm = h('button','nb','⌂ Übersicht'); hm.onclick = home;
+  btns.append(again, hm);
+  const pos = ALL.indexOf(ch);
+  if(pos < ALL.length-1){ const nx = h('button','nb main',`Weiter: ${ALL[pos+1].title} →`); nx.style.margin='0'; nx.style.maxWidth='none'; nx.onclick = () => start(ALL[pos+1]); btns.append(nx); }
+  card.append(btns);
+  app.append(card);
+  window.scrollTo(0,0);
+}
+
+home();
+</script>
+</body>
+</html>
