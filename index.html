@@ -88,7 +88,7 @@ svg{max-width:100%;height:auto}
 .q{font-size:1.05rem}
 .ask{font-weight:700;margin-top:10px}
 .task-num{display:grid;grid-template-columns:1fr;gap:18px}
-@media (min-width:900px){ .task-num{grid-template-columns:1fr 360px} }
+@media (min-width:900px){ .task-num{grid-template-columns:1fr 380px} }
 .numpad{background:#faf8f3;border-radius:16px;padding:14px}
 .entry{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .entry .lbl{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.4rem;white-space:nowrap}
@@ -102,7 +102,13 @@ svg{max-width:100%;height:auto}
 .units .lab{width:100%;font-size:.8rem;color:var(--muted);font-weight:600}
 .ub{min-width:58px;height:48px;padding:0 12px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:1.05rem}
 .ub.on{background:var(--c);border-color:var(--c);color:#fff}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k.pow{grid-column:span 2;font-size:1.3rem;background:var(--cbg);color:var(--c);font-weight:800}
+.k.pow.on{background:var(--c);color:#fff}
+.k:disabled{opacity:.3}
+.display sup{font-size:.6em;margin-left:1px}
+.display .ph{color:#b4ab9a}
+.padnote{font-size:.8rem;color:var(--muted);margin-top:8px;text-align:center}
 .k{height:62px;border-radius:14px;background:#fff;font-size:1.55rem;font-weight:600;box-shadow:0 2px 0 #e2dccf}
 .k:active{transform:translateY(2px);box-shadow:none;background:#f1ede4}
 .k.fn{background:#ece6da;font-size:1.25rem}
@@ -710,7 +716,8 @@ function formeln(){
     card('Wirkungsgrad', `<div class="formula">η = ${fr('W<sub>nutz</sub>','W<sub>zu</sub>')} = ${fr('P<sub>nutz</sub>','P<sub>zu</sub>')}</div><div style="text-align:center">${svgDreieck('W<tspan font-size=\'15\' dy=\'5\'>nutz</tspan>','η','W<tspan font-size=\'13\' dy=\'5\'>zu</tspan>','#7b5ea7')}</div><p class="sm">ohne Einheit, oft in % · immer kleiner als 100 %</p>`),
     card('Goldene Regel der Mechanik', `<p>Was man an <b>Kraft</b> spart, muss man an <b>Weg</b> zusätzlich zurücklegen.</p><p class="sm">Flaschenzug mit n tragenden Seilstücken: s = n · Δh</p>`),
     card('Umrechnen', `<table class="t" style="font-size:.9rem"><tr><td>1 kJ = 1000 J</td><td>1 MJ = 10⁶ J</td></tr><tr><td>1 kN = 1000 N</td><td>1 kW = 1000 W</td></tr>
-      <tr><td>1 t = 1000 kg</td><td>1 g = 0,001 kg</td></tr><tr><td>1 cm = 0,01 m</td><td>1 mm = 0,001 m</td></tr><tr><td>1 min = 60 s</td><td>1 h = 3600 s</td></tr></table>`),
+      <tr><td>1 t = 1000 kg</td><td>1 g = 0,001 kg</td></tr><tr><td>1 cm = 0,01 m</td><td>1 mm = 0,001 m</td></tr><tr><td>1 min = 60 s</td><td>1 h = 3600 s</td></tr></table>
+      <p class="sm" style="margin-top:8px"><b>Zehnerpotenzen:</b> 10³ = 1000 (k) · 10⁶ = 1 000 000 (M) · 10⁻² = 0,01 · 10⁻³ = 0,001<br>z. B. 344 000 J = 3,44 · 10⁵ J = 344 kJ</p>`),
     card('So löst du Rechenaufgaben', `<ol class="steps"><li><b>Gegeben:</b> Größen notieren, in Grundeinheiten umrechnen</li><li><b>Gesucht:</b> Was soll berechnet werden?</li><li><b>Formel</b> aufschreiben und ggf. umstellen</li><li><b>Rechnung</b> mit Einheiten</li><li><b>Ergebnis</b> sinnvoll runden</li></ol>`)
   );
   app.append(g);
@@ -835,7 +842,7 @@ function renderNum(card, st){
   entry.append(h('span','lbl',st.lbl));
   const disp = h('div','display empty'); entry.append(disp);
   pad.append(entry);
-  let val = '', unit = st.units.length===1 ? st.units[0] : null;
+  let val = '', ex = null, unit = st.units.length===1 ? st.units[0] : null;
   const units = h('div','units'); units.append(h('span','lab', st.units.length>1 ? 'Einheit wählen:' : 'Einheit:'));
   st.units.forEach(u => {
     const b = h('button','ub'+(u===unit?' on':''), u);
@@ -844,23 +851,35 @@ function renderNum(card, st){
   });
   pad.append(units);
   const keys = h('div','keys');
-  ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(k=>{
-    const b = h('button','k'+(k===','||k==='⌫'?' fn':''), k);
-    b.onclick = () => press(k); keys.append(b);
+  const KB = {};
+  ['7','8','9','⌫','4','5','6','C','1','2','3','−',',','0','E'].forEach(k=>{
+    const lab = k==='E' ? '· 10<sup>x</sup>' : k;
+    const b = h('button','k'+(k==='E'?' pow':(/[0-9]/.test(k)?'':' fn')), lab);
+    b.setAttribute('aria-label', {E:'mal zehn hoch', '−':'Minus im Exponenten', 'C':'Alles löschen', '⌫':'Löschen'}[k] || k);
+    b.onclick = () => press(k); keys.append(b); KB[k]=b;
   });
   pad.append(keys);
+  pad.append(h('div','padnote','Zehnerpotenz: z. B. 3,45 · 10<sup>6</sup> → 3 , 4 5 &nbsp;·10<sup>x</sup>&nbsp; 6'));
+  show();
   wrap.append(left, pad);
   card.append(wrap);
 
   function show(){
     disp.classList.remove('ok','bad');
     disp.classList.toggle('empty', !val);
-    disp.innerHTML = val ? `${val}${unit?`<span class="u">${unit}</span>`:''}` : '';
+    const pw = ex===null ? '' : ` · 10<sup>${ex.replace('-','−') || '<span class="ph">□</span>'}</sup>`;
+    disp.innerHTML = val ? `<span>${val}${pw}</span>${unit?`<span class="u">${unit}</span>`:''}` : '';
+    KB['E'].classList.toggle('on', ex!==null);
+    KB['−'].disabled = ex===null; KB[','].disabled = ex!==null;
   }
   function press(k){
     if(S.cur.done) return;
-    if(k==='⌫') val = val.slice(0,-1);
-    else if(k===','){ if(!val.includes(',')) val = (val||'0') + ','; }
+    if(k==='C'){ val=''; ex=null; }
+    else if(k==='⌫'){ if(ex!==null){ if(ex) ex = ex.slice(0,-1); else ex = null; } else val = val.slice(0,-1); }
+    else if(k==='E'){ if(ex===null){ if(!val || val===',') val='1'; if(val.endsWith(',')) val=val.slice(0,-1); ex=''; } }
+    else if(k==='−'){ if(ex!==null) ex = ex.startsWith('-') ? ex.slice(1) : '-'+ex; }
+    else if(k===','){ if(ex===null && !val.includes(',')) val = (val||'0') + ','; }
+    else if(ex!==null){ if(ex.replace('-','').length < 2) ex += k; }
     else { if(val.replace(',','').length < 10) val = (val==='0' ? k : val + k); }
     show();
   }
@@ -868,13 +887,16 @@ function renderNum(card, st){
     if(/^[0-9]$/.test(e.key)) press(e.key);
     else if(e.key===','||e.key==='.') press(',');
     else if(e.key==='Backspace') press('⌫');
+    else if(e.key==='e'||e.key==='E'||e.key==='^') press('E');
+    else if(e.key==='-') press('−');
     else if(e.key==='Enter' && S.cur.check && !S.cur.done) S.cur.check();
   };
 
   S.cur.check = () => {
     if(!val || val===','){ feedback(left,'warn','Gib zuerst eine Zahl ein.'); return; }
+    if(ex!==null && !/\d/.test(ex)){ feedback(left,'warn','Gib noch den Exponenten der Zehnerpotenz ein (oder lösche ·10<sup>x</sup> mit ⌫).'); return; }
     if(!unit){ feedback(left,'warn','Wähle noch die passende Einheit.'); units.classList.add('shake'); setTimeout(()=>units.classList.remove('shake'),400); return; }
-    const x = parseFloat(val.replace(',','.'));
+    const x = parseFloat(val.replace(',','.')) * (ex===null ? 1 : Math.pow(10, parseInt(ex,10)));
     const [d,f] = UNITS[unit];
     S.cur.attempts++;
     const tol = st.tol ?? .03;
